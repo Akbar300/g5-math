@@ -947,6 +947,15 @@ html[data-theme="dark"] .ix-btn.ghost{background:transparent}
 .ls-idea .lesson-explain > p + p{margin-top:8px}
 .kw{font-weight:800;color:inherit;background:color-mix(in srgb,var(--gold) 26%,transparent);padding:0 .22em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .nm-run{display:inline-block;max-width:100%}
+/* Big idea look: two or more idea lines get gold dots; formulas sit centered in one soft gold panel. */
+.ls-idea .lesson-explain > p:not([style]):not(.note):has(+ p:not([style]):not(.note)),
+.ls-idea .lesson-explain > p:not([style]):not(.note) + p:not([style]):not(.note){position:relative;padding-left:18px}
+.ls-idea .lesson-explain > p:not([style]):not(.note):has(+ p:not([style]):not(.note))::before,
+.ls-idea .lesson-explain > p:not([style]):not(.note) + p:not([style]):not(.note)::before{content:'';position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.ls-idea .lesson-explain .big{text-align:center;background:color-mix(in srgb,var(--gold) 13%,transparent);border-radius:12px;padding:8px 14px;margin:8px 0}
+.ls-idea .lesson-explain .big:has(+ .big){border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:2px;margin-bottom:0}
+.ls-idea .lesson-explain .big + .big{border-top-left-radius:0;border-top-right-radius:0;padding-top:2px;margin-top:0}
+.ls-idea .lesson-explain > .big:first-child{margin-top:0}
 .remember .callout-k{margin-bottom:2px}
 .ls-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 /* Learn layout: with try-its, the left column holds the idea and the pictures; the right column holds

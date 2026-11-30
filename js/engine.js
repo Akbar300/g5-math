@@ -179,7 +179,7 @@
   const MATH_NUM = String.raw`[−\-(]?\$?\d[\d.,]*%?\)?`;
   const MATH_CHAIN = new RegExp(MATH_NUM + String.raw`(?:(?:\s?[–]\s?|\s[+−\-×÷=<>≤≥]\s)` + MATH_NUM + ')+', 'g');
   function glueMathIn(root) {
-    const skipSel = 'script,style,textarea,input,svg,code,.paper,.ldiv,.paper-wrap,.nw,table';
+    const skipSel = 'script,style,textarea,input,svg,code,.paper,.ldiv,.paper-wrap,.nw,table,.nm';   // .nm: already laid out by niceMath
     const walk = (node) => {
       if (node.nodeType === 1) { if (node.matches && node.matches(skipSel)) return; [...node.childNodes].forEach(walk); return; }
       if (node.nodeType !== 3) return;
@@ -263,6 +263,7 @@
       parent.removeChild(node);
     };
     walk(root);
+    if (root.classList) root.classList.add('nm');
     /* Keep "fraction = fraction" (and × ÷ + − chains of stacked fractions) on one line. */
     root.querySelectorAll('.frac,.mix').forEach((f) => {
       if (f.closest('.nw')) return;
@@ -270,11 +271,12 @@
       const isOp = (n) => n && n.nodeType === 3 && /^[\s\u00a0]*[=×÷+−\-<>≈→·][\s\u00a0]*$/.test(n.nodeValue);
       const chain = [f];
       let n = f.nextSibling;
-      while (isOp(n) && isF(n.nextSibling)) { chain.push(n, n.nextSibling); n = n.nextSibling.nextSibling; }
+      /* A long chain may still break before = (each side stays whole). */
+      while (isOp(n) && isF(n.nextSibling) && !(chain.length >= 3 && /[=≈→]/.test(n.nodeValue))) { chain.push(n, n.nextSibling); n = n.nextSibling.nextSibling; }
       /* Also pull in one operand + sign on each side: "8 × ½" and "½ = 12" never split at the fraction. */
       const pv = f.previousSibling, last = chain[chain.length - 1], nx = last.nextSibling;
-      const pm = pv && pv.nodeType === 3 ? pv.nodeValue.match(/[^\s\u00a0]+[\s\u00a0]*[=×÷+−\-<>≈→·][\s\u00a0]*$/) : null;
-      const nm = nx && nx.nodeType === 3 ? nx.nodeValue.match(/^[\s\u00a0]*[=×÷+−\-<>≈→·][\s\u00a0]*[^\s\u00a0]+/) : null;
+      const pm = pv && pv.nodeType === 3 && !(chain.length >= 3) ? pv.nodeValue.match(/[^\s\u00a0]+[\s\u00a0]*[=×÷+−\-<>≈→·][\s\u00a0]*$/) : null;
+      const nm = nx && nx.nodeType === 3 && !(chain.length >= 3 && /^[\s\u00a0]*[=≈→]/.test(nx.nodeValue)) ? nx.nodeValue.match(/^[\s\u00a0]*[=×÷+−\-<>≈→·][\s\u00a0]*[^\s\u00a0]+/) : null;
       if (chain.length < 3 && !pm && !nm) return;
       const box = document.createElement('span'); box.className = 'nw';
       f.parentNode.insertBefore(box, f);
