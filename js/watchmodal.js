@@ -71,18 +71,58 @@
     return w2 ? n + ' ' + (+n === 1 ? w2[0] : w2[1]) : n + ' over ' + d;
   }
   /* Caption → words a kid hears. "½ × 10 × 12 = 60" → "one half times 10 times 12 equals 60". */
+  /* Keep the voice short: the screen shows every number, the voice says the idea.
+     - A list of 5+ plain numbers ("Data: 12, 15, 18, …") → "17 numbers, from 12 to 52".
+     - A chain "C = π × d = 3.14 × 8 = 25.12" drops the middle arithmetic → "C = π × d = 25.12".
+       Middle steps that are a single number or fraction stay (P = 3/8 ≈ 0.375). */
+  const NUM = '[−-]?\\d+(?:\\.\\d+)?';
+  const LIST = new RegExp(NUM + '(?:\\s*,\\s*' + NUM + '){4,}', 'g');
+  const ARITH = /^[\s\d.\/½()×÷+−-]+$/, HASOP = /[\d)]\s*[×÷+−-]\s*[\d(]/;
+  function trimChains(t) {
+    return t.split(/([.;!?:]\s+|,\s+)/).map((cl) => {
+      const parts = cl.split(/\s*(=|≈)\s*/);
+      if (parts.length < 5) return cl;                 // fewer than two = signs
+      const keep = [parts[0]]; let approx = false;
+      for (let i = 2; i < parts.length; i += 2) {
+        const seg = parts[i], last = i === parts.length - 1;
+        if (parts[i - 1] === '≈') approx = true;
+        if (!last && ARITH.test(seg) && HASOP.test(seg)) continue;
+        keep.push(approx || parts[i - 1] === '≈' ? '≈' : '=', seg); approx = false;
+      }
+      return keep.join(' ');
+    }).join('');
+  }
+  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
   function speakable(html) {
     let t = String(html || '');
-    /* Stacked fractions → "3 fourths", mixed numbers → "2 and 1 half". */
-    t = t.replace(/<span class="mix">\s*(\d+)\s*<span class="frac"><span class="n">(\d+)<\/span>\s*<span class="d">(\d+)<\/span><\/span>\s*<\/span>/g, (m, a, n, d) => ' ' + a + ' and ' + fracWords(n, d) + ' ');
-    t = t.replace(/<span class="frac"><span class="n">(\d+)<\/span>\s*<span class="d">(\d+)<\/span><\/span>/g, (m, n, d) => ' ' + fracWords(n, d) + ' ');
-    t = t.replace(/<[^>]+>/g, ' ');
+    /* Stacked fractions → "3/4" for now (words come later), mixed numbers → "2 and 1/2". */
+    t = t.replace(/<span class="mix">\s*(\d+)\s*<span class="frac"><span class="n">(\d+)<\/span>\s*<span class="d">(\d+)<\/span><\/span>\s*<\/span>/g, (m, a, n, d) => ' ' + a + ' and ' + n + '/' + d + ' ');
+    t = t.replace(/<span class="frac"><span class="n">(\d+)<\/span>\s*<span class="d">(\d+)<\/span><\/span>/g, (m, n, d) => ' ' + n + '/' + d + ' ');
+    t = t.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+    t = t.replace(LIST, (m) => {
+      const a = m.split(/\s*,\s*/), v = a.map((x) => parseFloat(x.replace('−', '-')));
+      const sorted = v.every((x, i) => !i || x >= v[i - 1]);
+      return a.length + ' numbers' + (sorted ? ', from ' + a[0] + ' to ' + a[a.length - 1] : '');
+    });
+    t = trimChains(t);
+    /* Symbols the voice used to skip or garble. */
+    t = t.replace(/π\s*\(pi\)/g, 'π').replace(/"([^"]*)"/g, '$1')
+      .replace(/(\d)\s*[–—]\s*(\d)/g, '$1 to $2')                       // ranges 10–19
+      .replace(/√\s*(\d+)/g, ' the square root of $1 ')
+      .replace(/(\d)\((\d+)\)/g, '$1 times $2')                          // 2(12)
+      .replace(/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, s) => ' to the negative ' + s.replace(/./g, (c) => SUP[c]) + ' ')
+      .replace(/([⁰¹⁴⁵⁶⁷⁸⁹][⁰¹²³⁴⁵⁶⁷⁸⁹]*|[²³][⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m) => ' to the ' + m.replace(/./g, (c) => SUP[c]) + ' ')
+      .replace(/°/g, ' degrees').replace(/↔/g, ' matches ').replace(/…/g, ' ');
     t = t.replace(/\b(\d+)\s*\/\s*(\d+)\b/g, (m, n, d) => fracWords(n, d));
     t = t.replace(/(\d)\s*%/g, '$1 percent');
     t = t.replace(/(\d+)\.(\d+)/g, (m, a, b) => a + ' point ' + b.split('').join(' '));
-    t = t.replace(/½/g, ' one half ').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/≈/g, ' about ')
+    /* Grade 6: inequality signs and negative numbers read as words. */
+    t = t.replace(/&gt;|>/g, ' is greater than ').replace(/&lt;|</g, ' is less than ').replace(/≥/g, ' is greater than or equal to ').replace(/≤/g, ' is less than or equal to ')
+      .replace(/≠/g, ' is not equal to ').replace(/✓/g, ' check. ').replace(/✗/g, ' ').replace(/&nbsp;/g, ' ')
+      .replace(/(^|[\s(=,:])[−-](?=\d|x\b)/g, '$1 negative ');
+    t = t.replace(/½/g, ' one half ').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/≈/g, ', about ')
       .replace(/=/g, ' equals ').replace(/[−–]/g, ' minus ').replace(/\+/g, ' plus ').replace(/π/g, ' pie ')
-      .replace(/²/g, ' squared ').replace(/³/g, ' cubed ').replace(/→/g, ', ').replace(/[()"“”]/g, ' ')
+      .replace(/²/g, ' squared ').replace(/³/g, ' cubed ').replace(/→/g, ', so ').replace(/[()"“”]/g, ' ')
       .replace(/\b(\d+) by (\d+)\b/g, '$1 by $2');
     return t.replace(/\s+/g, ' ').replace(/\s+([.,!?])/g, '$1').trim();
   }
