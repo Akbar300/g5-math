@@ -112,7 +112,7 @@
       .replace(/(\d)\((\d+)\)/g, '$1 times $2')                          // 2(12)
       .replace(/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, s) => ' to the negative ' + s.replace(/./g, (c) => SUP[c]) + ' ')
       .replace(/([⁰¹⁴⁵⁶⁷⁸⁹][⁰¹²³⁴⁵⁶⁷⁸⁹]*|[²³][⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m) => ' to the ' + m.replace(/./g, (c) => SUP[c]) + ' ')
-      .replace(/°/g, ' degrees').replace(/↔/g, ' matches ').replace(/…/g, ' ');
+      .replace(/°F\b/g, ' degrees').replace(/°/g, ' degrees').replace(/↔/g, ' matches ').replace(/…/g, ' ');
     t = t.replace(/\b(\d+)\s*\/\s*(\d+)\b/g, (m, n, d) => fracWords(n, d));
     t = t.replace(/(\d)\s*%/g, '$1 percent');
     t = t.replace(/(\d+)\.(\d+)/g, (m, a, b) => a + ' point ' + b.split('').join(' '));
