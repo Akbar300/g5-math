@@ -4,12 +4,12 @@
 var L = V2L, f = L.fr, mc = L.mc;
 var lessons = [
  {id:'u8L1', name:'Unlike denominators', icon:'🔀', cards:[
-  {t:'Same-size pieces first', h:'<p>You cannot add halves and thirds directly. The pieces are different sizes. Rename both with a <b>common denominator</b> (the LCM).</p>', steps:['<div class="big">' + f(1,2) + ' + ' + f(1,3) + '</div><p>LCM of 2 and 3 is 6.</p>', '<div class="big">' + f(3,6) + ' + ' + f(2,6) + '</div><p>Rename each fraction.</p>', '<div class="big">= ' + f(5,6) + '</div><p>Add the numerators. The denominator stays 6.</p>'], trap:'Adding tops and bottoms: ' + f(1,2) + ' + ' + f(1,3) + ' is NOT ' + f(2,5) + '.'},
+  {t:'Same-size pieces first', h:'<p>You cannot add halves and thirds directly: the pieces are different sizes.</p><p>Rename both with a <b class="kw">common denominator</b> (the LCM).</p>', steps:['<div class="big">' + f(1,2) + ' + ' + f(1,3) + '</div><p>LCM of 2 and 3 is 6.</p>', '<div class="big">' + f(3,6) + ' + ' + f(2,6) + '</div><p>Rename each fraction.</p>', '<div class="big">= ' + f(5,6) + '</div><p>Add the numerators. The denominator stays 6.</p>'], trap:'Adding tops and bottoms: ' + f(1,2) + ' + ' + f(1,3) + ' is NOT ' + f(2,5) + '.'},
   {t:'Your turn', h:'', tr:mc(f(3,4) + ' − ' + f(1,6) + ' = ?', f(7,12), [[f(2,2), 'Never subtract the denominators.'], [f(2,10), 'Never subtract the denominators.'], [f(5,12), 'Rename: ' + f(3,4) + ' = ' + f(9,12) + ' and ' + f(1,6) + ' = ' + f(2,12) + '.']], 'LCM 12: ' + f(9,12) + ' − ' + f(2,12) + ' = ' + f(7,12) + '.')}
  ]},
  {id:'u8L2', name:'Mixed numbers', icon:'🔢', cards:[
-  {t:'Wholes with wholes, parts with parts', h:'<p>To add mixed numbers, add in two piles: whole numbers with whole numbers, and fractions with fractions (using a common denominator). If the fractions make a whole or more, move that whole over to the whole-number pile.</p>' + '<div class="big">2 ' + f(3,4) + ' + 1 ' + f(1,2) + '</div>', steps:['<p>Wholes: 2 + 1 = 3.</p>', '<p>Parts: ' + f(3,4) + ' + ' + f(2,4) + ' = ' + f(5,4) + ' = 1 ' + f(1,4) + '.</p>', '<p>Total: 3 + 1 ' + f(1,4) + ' = <b>4 ' + f(1,4) + '</b>.</p>'], trap:'Regrouping with 10 instead of with the denominator. ' + f(5,4) + ' is 1 ' + f(1,4) + ', not 0 ' + f(15,10) + '.'},
-  {t:'Subtracting with regrouping', h:'<div class="big">5 ' + f(1,8) + ' − 2 ' + f(5,8) + '</div><p>' + f(1,8) + ' is too small to take ' + f(5,8) + '. Borrow 1 whole = ' + f(8,8) + ': 5 ' + f(1,8) + ' = 4 ' + f(9,8) + '.</p><div class="big">4 ' + f(9,8) + ' − 2 ' + f(5,8) + ' = 2 ' + f(4,8) + ' = 2 ' + f(1,2) + '</div>'}
+  {t:'Wholes with wholes, parts with parts', h:'<p>To add mixed numbers, add in two piles: whole numbers with whole numbers, and fractions with fractions (using a common denominator).</p><p>If the fractions make a whole or more, move that whole over to the whole-number pile.</p>' + '<div class="big">2 ' + f(3,4) + ' + 1 ' + f(1,2) + '</div>', steps:['<p>Wholes: 2 + 1 = 3.</p>', '<p>Parts: ' + f(3,4) + ' + ' + f(2,4) + ' = ' + f(5,4) + ' = 1 ' + f(1,4) + '.</p>', '<p>Total: 3 + 1 ' + f(1,4) + ' = <b>4 ' + f(1,4) + '</b>.</p>'], trap:'Regrouping with 10 instead of with the denominator. ' + f(5,4) + ' is 1 ' + f(1,4) + ', not 0 ' + f(15,10) + '.'},
+  {t:'Subtracting with regrouping', h:'<div class="big">5 ' + f(1,8) + ' − 2 ' + f(5,8) + '</div><p>' + f(1,8) + ' is too small to take ' + f(5,8) + '.</p><p><b class="kw">Borrow</b> 1 whole = ' + f(8,8) + ': 5 ' + f(1,8) + ' = 4 ' + f(9,8) + '.</p><div class="big">4 ' + f(9,8) + ' − 2 ' + f(5,8) + ' = 2 ' + f(4,8) + ' = 2 ' + f(1,2) + '</div>'}
  ]},
  {id:'u8L3', name:'Whole × fraction', icon:'✖️', cards:[
   {t:'Groups of a fraction', h:'<div class="big">6 × ' + f(2,3) + '</div><p>6 groups of ' + f(2,3) + '. Find ' + f(1,3) + ' of 6 (that is 2), then double it: <b>4</b>.</p>', trap:'6 × ' + f(2,3) + ' is NOT ' + f(12,18) + '. Only the numerator gets multiplied: ' + f('6 × 2', 3) + ' = ' + f(12,3) + ' = 4.'},
@@ -122,14 +122,14 @@ var bridge = {
   title:'Go Further: multiply & divide fractions', tab:'🚀 Go Further',
   intro:'Advanced Unit 6 goes past add and subtract into <b>multiplying and dividing</b> fractions and mixed numbers.',
   lessons:[{id:'u8B1', name:'× and ÷ fractions', icon:'✖️', cards:[
-    {t:'Fraction of a fraction', h:'<p>' + f(1,2) + ' × ' + f(3,4) + ' means "half of three-fourths".</p><div class="big">' + f(1,2) + ' × ' + f(3,4) + ' = ' + f(3,8) + '</div><p>Tops times tops, bottoms times bottoms. The answer is smaller than both, because you took part of a part.</p>'},
+    {t:'Fraction of a fraction', h:'<p>' + f(1,2) + ' × ' + f(3,4) + ' means "half of three-fourths".</p><div class="big">' + f(1,2) + ' × ' + f(3,4) + ' = ' + f(3,8) + '</div><p>Tops times tops, bottoms times bottoms.</p><p>The answer is smaller than both, because you took part of a part.</p>'},
     {t:'How many fit?', h:'<p>3 ÷ ' + f(1,4) + ' asks: how many quarters fit in 3 wholes? 4 in each whole → <b>12</b>.</p>', trap:'Dividing by a fraction less than 1 makes the answer BIGGER.', tr:bg.fdiv.f()}
   ]},{id:'u8B2', name:'Mixed numbers × ÷', icon:'🔢', cards:[
     {t:'Improper first', h:'<div class="big">2 ' + f(1,2) + ' × 1 ' + f(1,3) + '</div><p>Change both to improper fractions, then multiply.</p>',
      steps:['2 ' + f(1,2) + ' = ' + f(5,2) + ' and 1 ' + f(1,3) + ' = ' + f(4,3) + '.', f(5,2) + ' × ' + f(4,3) + ' = ' + f(20,6) + '.', f(20,6) + ' = 3 ' + f(2,6) + ' = <b>3 ' + f(1,3) + '</b>.'],
      trap:'Multiplying wholes by wholes and parts by parts: 2 × 1 = 2 and ' + f(1,2) + ' × ' + f(1,3) + ' = ' + f(1,6) + ' gives 2 ' + f(1,6) + '. Too small! Make improper fractions first.',
      tr:function(){ return bg.mixmd.f('adv', 0); }},
-    {t:'Estimate first', h:'<p>Round each mixed number to the nearest whole before you start: 2 ' + f(1,2) + ' ≈ 3 and 1 ' + f(1,3) + ' ≈ 1, so the answer is <b>about 3</b>.</p><p>3 ' + f(1,3) + ' is close to 3. ✓ The estimate catches big mistakes like 2 ' + f(1,6) + ' or 20.</p>',
+    {t:'Estimate first', h:'<p>Round each mixed number to the nearest whole before you start: 2 ' + f(1,2) + ' ≈ 3 and 1 ' + f(1,3) + ' ≈ 1, so the answer is <b>about 3</b>.</p><p>3 ' + f(1,3) + ' is close to 3. ✓</p><p>The estimate catches big mistakes like 2 ' + f(1,6) + ' or 20.</p>',
      key:'Estimate, then compute, then compare.',
      tries:[function(){ return bg.mixmd.f('adv', 3); }, function(){ return bg.mixmd.f('adv', 1); }]},
     {t:'Dividing mixed numbers', h:'<div class="big">3 ' + f(3,4) + ' ÷ 1 ' + f(1,4) + '</div><p>How many 1 ' + f(1,4) + 's fit in 3 ' + f(3,4) + '?</p>',
@@ -141,14 +141,14 @@ var bridge = {
      key:'× a fraction less than 1 shrinks. ÷ a fraction less than 1 grows.',
      trap:'"Multiplying always makes bigger." That is only true when you multiply by more than 1.',
      tries:[function(){ return bg.bigsm.f('adv', 0); }, function(){ return bg.bigsm.f('adv', 1); }]},
-    {t:'Why ÷ can grow', h:'<p>12 ÷ ' + f(1,2) + ' asks: how many halves fit in 12? Each whole holds 2 halves, so <b>24</b>. Small pieces → many of them.</p>',
+    {t:'Why ÷ can grow', h:'<p>12 ÷ ' + f(1,2) + ' asks: how many halves fit in 12?</p><p>Each whole holds 2 halves, so <b>24</b>.</p><p>Small pieces → many of them.</p>',
      aap:'Scaling: a 10 cm photo printed at ' + f(3,2) + ' times the size is 15 cm; at ' + f(1,2) + ' the size it is 5 cm. The factor tells you bigger or smaller before you multiply.',
      tr:function(){ return bg.bigsm.f('adv', 2); }}
   ]},{id:'u8B4', name:'Go Further: signed fractions', icon:'±', cards:[
-    {t:'Fractions below zero', h:'<p>Fractions can be negative too. ' + sfs(-3, 4) + ' sits three-fourths of the way from 0 to −1.</p>', viz:function(){ return (window.V && V.numberLine) ? V.numberLine(-2, 2, [{pos:-1.5, label:'−1 ' + '1/2'}, {pos:-0.75, label:'−3/4'}, {pos:0.5, label:'1/2'}]) : ''; },
+    {t:'Fractions below zero', h:'<p>Fractions can be negative too.</p><p>' + sfs(-3, 4) + ' sits three-fourths of the way from 0 to −1.</p>', viz:function(){ return (window.V && V.numberLine) ? V.numberLine(-2, 2, [{pos:-1.5, label:'−1 ' + '1/2'}, {pos:-0.75, label:'−3/4'}, {pos:0.5, label:'1/2'}]) : ''; },
      trap:'Thinking ' + sfs(-3, 4) + ' is greater than ' + sfs(-1, 4) + ' because 3 &gt; 1. ' + sfs(-3, 4) + ' is farther left, so it is smaller.',
      tr:function(){ return bg.sfrac.f('adv', 0); }},
-    {t:'Same sign rules, fraction sizes', h:'<div class="big">' + sfs(-1, 4) + ' + ' + f(3, 4) + ' = ' + f(2, 4) + ' = ' + f(1, 2) + '</div><div class="big">(' + sfs(-1, 2) + ') × (' + sfs(-2, 3) + ') = ' + f(1, 3) + '</div><p>Work out the size with fraction rules. Decide the sign with integer rules.</p>',
+    {t:'Same sign rules, fraction sizes', h:'<div class="big">' + sfs(-1, 4) + ' + ' + f(3, 4) + ' = ' + f(2, 4) + ' = ' + f(1, 2) + '</div><div class="big">(' + sfs(-1, 2) + ') × (' + sfs(-2, 3) + ') = ' + f(1, 3) + '</div><p>Work out the <b class="kw">size</b> with fraction rules.</p><p>Decide the <b class="kw">sign</b> with integer rules.</p>',
      key:'Add and subtract: move on the number line. Multiply and divide: same signs positive, different signs negative.',
      tries:[function(){ return bg.sfrac.f('adv', 1); }, function(){ return bg.sfrac.f('adv', 2); }, function(){ return bg.sfrac.f('adv', 3); }]}
   ]}],

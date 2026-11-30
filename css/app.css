@@ -943,6 +943,10 @@ html[data-theme="dark"] .ix-btn.ghost{background:transparent}
 .ls-see .viz{margin:0;max-width:100%}
 .ls-see .viz.ix{border:0;padding:4px;margin:0;background:transparent;width:100%;box-sizing:border-box;align-self:stretch}
 .ls-idea .remember{margin-top:12px}
+/* Big idea: one idea per line, the key word highlighted; "label: math" keeps the math together (see niceMath). */
+.ls-idea .lesson-explain > p + p{margin-top:8px}
+.kw{font-weight:800;color:inherit;background:color-mix(in srgb,var(--gold) 26%,transparent);padding:0 .22em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.nm-run{display:inline-block;max-width:100%}
 .remember .callout-k{margin-bottom:2px}
 .ls-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 /* Learn layout: with try-its, the left column holds the idea and the pictures; the right column holds

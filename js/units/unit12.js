@@ -265,21 +265,21 @@ var bg = {
 /* ======================= Core lessons ======================= */
 var lessons = [
  {id:'u12L1', name:'What negatives mean', icon:'🌡️', cards:[
-  {t:'Below zero', h:'<p>A thermometer goes below 0: −5° is 5 degrees below zero. On a number line, negatives sit to the <b>left</b> of 0.</p><p>−8 &lt; −3, because −8 is farther left. (Colder!)</p>', trap:'−8 is LESS than −3, even though 8 is bigger than 3.'},
+  {t:'Below zero', h:'<p>A thermometer goes below 0: −5° is 5 degrees below zero.</p><p>On a number line, <b class="kw">negatives</b> sit to the <b>left</b> of 0.</p><p>−8 &lt; −3, because −8 is farther left. (Colder!)</p>', trap:'−8 is LESS than −3, even though 8 is bigger than 3.'},
   {t:'Negatives in real life', h:L.tbl(['Story','Integer'], [['8° below zero','−8'],['40 feet below sea level','−40'],['owe $15','−15'],['gain 12 yards','12'],['deposit $25','25']]),
    key:'Below, owe, lose, drop, withdraw → negative. Above, gain, earn, deposit → positive. 0 means no change.',
    tr:function(){ return gens.iwhere.f(); }},
-  {t:'Opposites', h:'<p><b>−5</b> and <b>5</b> are opposites: the same distance from 0, on opposite sides.</p>', viz:function(){ return nl(-6, 6, [-5, 5]); },
+  {t:'Opposites', h:'<p><b>−5</b> and <b>5</b> are <b class="kw">opposites</b>: the same distance from 0, on opposite sides.</p>', viz:function(){ return nl(-6, 6, [-5, 5]); },
    steps:['Find the number on the line.', 'Count its steps to 0: −5 is 5 steps away.', 'Go the same number of steps on the other side: 5.'],
    trap:'The opposite of −5 is not −5 or 0. It is 5. And the opposite of 0 is 0.',
    tr:function(){ return gens.iabs.f(); }},
-  {t:'Absolute value', h:'<div class="big">|−6| = 6 &nbsp; &nbsp; |6| = 6</div><p>The bars mean <b>absolute value</b>: how far a number is from 0. A distance is never negative.</p>', viz:function(){ return nl(-7, 7, [-6, 0, 6]); },
+  {t:'Absolute value', h:'<div class="big">|−6| = 6 &nbsp; &nbsp; |6| = 6</div><p>The bars mean <b class="kw">absolute value</b>: how far a number is from 0.</p><p>A distance is never negative.</p>', viz:function(){ return nl(-7, 7, [-6, 0, 6]); },
    trap:'|−6| is not −6. Distance is always 0 or positive.',
    aap:'Advanced: −8 &lt; 5, but |−8| &gt; |5|. A number can be smaller and still be farther from 0.',
    tries:[function(){ return gens.iabs.f(); }, function(){ return gens.iabs.f(); }]}
  ]},
  {id:'u12L2', name:'Compare & order', icon:'↔️', cards:[
-  {t:'Farther left is smaller', h:'<p>On a number line, numbers get bigger to the <b>right</b>. So −2 &gt; −7: −2 is closer to 0.</p>', viz:function(){ return (window.IX && IX.lineLab) ? IX.lineLab({mode:'compare', pairs:[[-7, -2], [-1, -4], [3, -5], [-10, -9]], min:-10, max:5}) : nl(-8, 2, [-7, -2]); },
+  {t:'Farther left is smaller', h:'<p>On a number line, numbers get bigger to the <b>right</b>.</p><p>So −2 &gt; −7: −2 is closer to 0.</p>', viz:function(){ return (window.IX && IX.lineLab) ? IX.lineLab({mode:'compare', pairs:[[-7, -2], [-1, -4], [3, -5], [-10, -9]], min:-10, max:5}) : nl(-8, 2, [-7, -2]); },
    trap:'Thinking −7 &gt; −2 because 7 &gt; 2. With negatives, the bigger-looking number is smaller.',
    key:'Think temperature: −7° is colder than −2°.',
    tr:function(){ return gens.icmp.f(); }},
@@ -287,7 +287,7 @@ var lessons = [
    steps:['Put each number on the line.', 'Read from left to right: −6, −1, 0, 3, 5.', 'The negative farthest from 0 comes first.'],
    trap:'Writing −1, −6 because 1 &lt; 6. −6 is farther left, so it comes first.',
    tries:[function(){ for (var t = 0; t < 8; t++) { var it = gens.icmp.f(); if (it && it.type === 'order') return it; } return gens.icmp.f(); }]},
-  {t:'The x-axis is a number line', h:'<p>On a coordinate grid, the <b>x-axis</b> is a number line lying down: negatives go <b>left</b> of 0. The <b>y-axis</b> is a number line standing up: negatives go <b>down</b>.</p><p>(−4, 0) is 4 steps left of 0. (0, −3) is 3 steps down. Plot points in all four quadrants in <b>Coordinate Quest</b> (Advanced level).</p>',
+  {t:'The x-axis is a number line', h:'<p>On a coordinate grid, the <b class="kw">x-axis</b> is a number line lying down: negatives go <b>left</b> of 0.</p><p>The <b class="kw">y-axis</b> is a number line standing up: negatives go <b>down</b>.</p><p>(−4, 0) is 4 steps left of 0.</p><p>(0, −3) is 3 steps down.</p><p>Plot points in all four quadrants in <b>Coordinate Quest</b> (Advanced level).</p>',
    viz:function(){ return (window.V && V.plane) ? V.plane([{x:-4, y:0, label:'(−4, 0)'}, {x:3, y:0, label:'(3, 0)'}, {x:0, y:-3, label:'(0, −3)'}], {quad:true, n:5}) : ''; },
    trap:'Going right for a negative x. On the x-axis, −4 is 4 steps LEFT of 0, just like on a number line.',
    tries:[function(){ var a = -L.ri(2, 6), b = L.pick([-1, 1]) * L.ri(1, 6); if (a === b) b = a + 2; var lft = Math.min(a, b);
@@ -296,17 +296,17 @@ var lessons = [
       return mc('Which point is <b>lower</b> on the y-axis?', '(0, ' + sg(c) + ')', [['(0, ' + d + ')', d + ' is above 0. Negative y-values are below 0.'], ['(' + sg(c) + ', 0)', 'That point is on the x-axis.'], ['(0, 0)', '(0, 0) is the origin, above any negative y.']], 'On the y-axis, ' + sg(c) + ' is below 0, so (0, ' + sg(c) + ') is lower.'); }]}
  ]},
  {id:'u12L3', name:'Add integers', icon:'➕', cards:[
-  {t:'Zero pairs', h:'<p>A <b>+1</b> chip and a <b>−1</b> chip cancel: together they make <b>0</b>. That is a zero pair.</p><p>To add, put out both groups of chips, take away the zero pairs, and count what is left.</p>', viz:function(){ return zeroPairs(); },
+  {t:'Zero pairs', h:'<p>A <b>+1</b> chip and a <b>−1</b> chip cancel: together they make <b>0</b>.</p><p>That is a <b class="kw">zero pair</b>.</p><p>To add, put out both groups of chips, take away the zero pairs, and count what is left.</p>', viz:function(){ return zeroPairs(); },
    steps:['5 + (−3): five + chips and three − chips.', 'Make 3 zero pairs. They are worth 0.', 'Two + chips are left: 5 + (−3) = 2.'],
    trap:'Adding the sizes when the signs are different: 5 + (−3) is not 8. The − chips cancel some of the + chips.',
    tr:function(){ return gens.iadd.f(); }},
-  {t:'Add on a number line', h:'<p>Adding a positive: move right. Adding a negative: move left.</p><div class="big">−4 + 6 = 2</div><p>Start at −4, move 6 right.</p>', tr:function(){ return gens.inl.f(); }},
+  {t:'Add on a number line', h:'<p>Adding a positive: move right.</p><p>Adding a negative: move left.</p><div class="big">−4 + 6 = 2</div><p>Start at −4, move 6 right.</p>', tr:function(){ return gens.inl.f(); }},
   {t:'Same signs, different signs', h:L.tbl(['Signs','What to do','Example'], [['same','add the sizes, keep the sign','−3 + (−4) = −7'],['different','subtract the sizes, keep the sign of the bigger size','−9 + 4 = −5']]),
    trap:'−3 + (−4) is −7, not 7 and not −1. Two negatives added together go farther below 0.',
    tr:function(){ return gens.iadd.f(); }}
  ]},
  {id:'u12L4', name:'Subtract integers', icon:'➖', cards:[
-  {t:'Subtract = add the opposite', h:'<div class="big">3 − 7 = 3 + (−7) = −4</div><div class="big">3 − (−7) = 3 + 7 = 10</div><p>Keep, change, flip.</p>', tr:function(){ return gens.isub.f(); }},
+  {t:'Subtract = add the opposite', h:'<div class="big">3 − 7 = 3 + (−7) = −4</div><div class="big">3 − (−7) = 3 + 7 = 10</div><p><b class="kw">Keep, change, flip</b>.</p>', tr:function(){ return gens.isub.f(); }},
   {t:'Subtract with zero pairs', h:'<p><b>2 − 5</b>: you need to take away 5 + chips, but there are only 2.</p>' + chipRow(2, 0) + '<p>Add 3 zero pairs (they are worth 0, so nothing changes):</p>' + chipRow(5, 3) + '<p>Now take away 5 + chips. Three − chips are left: <b>2 − 5 = −3</b>.</p>',
    trap:'Answering 3 because 5 − 2 = 3. Taking away more than you have goes below 0.',
    tr:function(){ return gens.isub.f(); }},
@@ -337,16 +337,16 @@ var bridge = {
      steps:['Each answer goes <b>up by 2</b>: −6, −4, −2, 0 …', 'Keep the pattern going past 0: 2, then 4.', 'So (−1) × (−2) = 2. A negative times a negative is positive.'],
      key:'"Not not hungry" means hungry. The opposite of an opposite flips back.',
      tr:function(){ return bg.imul.f('adv', 5); }},
-    {t:'The sign rules', h:L.tbl(['Signs','Answer','Example'], [['+ and +','positive','3 × 4 = 12'],['− and −','positive','(−3) × (−4) = 12'],['+ and −','negative','3 × (−4) = −12'],['− and +','negative','(−12) ÷ 3 = −4']]) + '<p>Division follows the same rules, because ÷ undoes ×: (−12) ÷ 3 = −4 since 3 × (−4) = −12.</p>',
+    {t:'The sign rules', h:L.tbl(['Signs','Answer','Example'], [['+ and +','positive','3 × 4 = 12'],['− and −','positive','(−3) × (−4) = 12'],['+ and −','negative','3 × (−4) = −12'],['− and +','negative','(−12) ÷ 3 = −4']]) + '<p>Division follows the same rules, because ÷ undoes ×.</p><p>(−12) ÷ 3 = −4 since 3 × (−4) = −12.</p>',
      trap:'Using the × rule for adding. (−3) + (−4) is −7, not 7. "Two negatives make a positive" is only for × and ÷.',
      tries:[function(){ return bg.imul.f('adv', 1); }, function(){ return bg.imul.f('adv', 3); }]},
     {t:'Many signs', h:'<p>With three or more numbers, multiply two at a time, or just <b>count the negatives</b>.</p>' + L.tbl(['Negatives','Answer'], [['even (2, 4, …)','positive'],['odd (1, 3, …)','negative']]) + '<p>(−1) × (−2) × (−3) = −6: three negatives, odd.</p>',
      tries:[function(){ return bg.imul.f('adv', 4); }, function(){ return bg.imul.f('adv', 2); }]}
   ]},{id:'u12B2', name:'Order of operations with negatives', icon:'🧮', cards:[
-    {t:'Same order, signs ride along', h:'<div class="big">−3 + 4 × (−2)</div><p>Multiply first: 4 × (−2) = −8. Then −3 + (−8) = <b>−11</b>.</p>',
+    {t:'Same order, signs ride along', h:'<div class="big">−3 + 4 × (−2)</div><p>Multiply first: 4 × (−2) = −8.</p><p>Then −3 + (−8) = <b>−11</b>.</p>',
      trap:'Going left to right: (−3 + 4) × (−2) = −2. Multiply before you add, even with negatives.',
      tr:function(){ return bg.iops.f('adv', 0); }},
-    {t:'Exponents and negatives', h:L.tbl(['Write','Means','Value'], [['(−3)<sup>2</sup>','(−3) × (−3)','9'],['−3<sup>2</sup>','−(3 × 3)','−9'],['(−2)<sup>3</sup>','(−2) × (−2) × (−2)','−8'],['−2<sup>3</sup>','−(2 × 2 × 2)','−8']]) + '<p>Parentheses tell you the minus is part of the number being multiplied. With an odd exponent the two come out the same; with an even one they do not.</p>',
+    {t:'Exponents and negatives', h:L.tbl(['Write','Means','Value'], [['(−3)<sup>2</sup>','(−3) × (−3)','9'],['−3<sup>2</sup>','−(3 × 3)','−9'],['(−2)<sup>3</sup>','(−2) × (−2) × (−2)','−8'],['−2<sup>3</sup>','−(2 × 2 × 2)','−8']]) + '<p>Parentheses tell you the minus is part of the number being multiplied.</p><p><b class="kw">Odd</b> exponent: the two come out the same.</p><p><b class="kw">Even</b> exponent: they do not.</p>',
      trap:'Reading −3<sup>2</sup> as 9. Exponents come first, so the minus waits: −(3 × 3) = −9.',
      tr:function(){ return bg.iops.f('adv', 1); }},
     {t:'Parentheses first', h:'<div class="big">(2 − 7) × 3 = (−5) × 3 = −15</div><div class="big">(−12) ÷ 4 + 5 = −3 + 5 = 2</div>',
@@ -363,10 +363,10 @@ var bridge = {
      aap:'The mean change of −2, −4 and −6 is (−12) ÷ 3 = −4 per day.',
      tries:[function(){ return bg.istory.f('adv', 4); }, function(){ return bg.istory.f('adv', 5); }]}
   ]},{id:'u12B4', name:'Go Further: scientific notation', icon:'🔭', cards:[
-    {t:'Powers of 10 going down', h:L.tbl(['Power','Value'], [['10<sup>3</sup>','1000'],['10<sup>2</sup>','100'],['10<sup>1</sup>','10'],['10<sup>0</sup>','1'],['10<sup>−1</sup>','0.1'],['10<sup>−2</sup>','0.01'],['10<sup>−3</sup>','0.001']]) + '<p>Each step down the table divides by 10. A negative exponent makes a small number, not a negative one.</p>',
+    {t:'Powers of 10 going down', h:L.tbl(['Power','Value'], [['10<sup>3</sup>','1000'],['10<sup>2</sup>','100'],['10<sup>1</sup>','10'],['10<sup>0</sup>','1'],['10<sup>−1</sup>','0.1'],['10<sup>−2</sup>','0.01'],['10<sup>−3</sup>','0.001']]) + '<p>Each step down the table divides by 10.</p><p>A <b class="kw">negative exponent</b> makes a small number, not a negative one.</p>',
      trap:'10<sup>−2</sup> is not −100. It is 0.01.',
      tr:function(){ return bg.sci.f('adv', 0); }},
-    {t:'Scientific notation', h:'<div class="big">3200000 = 3.2 × 10<sup>6</sup></div><div class="big">0.004 = 4 × 10<sup>−3</sup></div><p>The first part is <b>at least 1 and less than 10</b>. The exponent counts how many places the point moved.</p>',
+    {t:'Scientific notation', h:'<div class="big">3200000 = 3.2 × 10<sup>6</sup></div><div class="big">0.004 = 4 × 10<sup>−3</sup></div><p>The first part is <b>at least 1 and less than 10</b>.</p><p>The <b class="kw">exponent</b> counts how many places the point moved.</p>',
      steps:['Put the point after the first nonzero digit: 3.2.', 'Count how far it moved: 6 places.', 'Big number → positive exponent. Small number → negative exponent.'],
      trap:'32 × 10<sup>5</sup> has the right value but is not scientific notation: 32 is not less than 10.',
      tries:[function(){ return bg.sci.f('adv', 1); }, function(){ return bg.sci.f('adv', 2); }]}

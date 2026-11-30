@@ -166,21 +166,21 @@
               <li><b>Analyze and communicate</b> what the data shows, and solve problems from it.</li></ol>
               <p>Example: 7 students count the pencils in their backpacks: 3, 3, 4, 5, 5, 5, 7. Most have 5.</p>`,
               remember: 'A good question cannot be answered with one remembered fact. It needs counts or measures from a group.' },
-            { t: 'Which questions need data?', html: `<p>"How many minutes do students in our class spend on homework?" needs a survey. "How many minutes are in an hour?" does not — that is a known fact.</p>`, try: () => genQuestion() }
+            { t: 'Which questions need data?', html: `<p>"How many minutes do students in our class spend on homework?" needs a <b class="kw">survey</b>.</p><p>"How many minutes are in an hour?" does not — that is a known fact.</p>`, try: () => genQuestion() }
           ]
         },
         {
           id: 'u1c2', name: 'Line plots', icon: '📈',
           cards: [
-            { t: 'One dot, one value', html: `<p>A line plot (dot plot) sits on a number line. Each dot is one piece of data. Same value? Stack the dots.</p>` + V.linePlot([3, 3, 4, 5, 5, 5, 7], { title: 'Pencils in backpacks' }),
+            { t: 'One dot, one value', html: `<p>A <b class="kw">line plot</b> (dot plot) sits on a number line.</p><p>Each dot is one piece of data.</p><p>Same value? Stack the dots.</p>` + V.linePlot([3, 3, 4, 5, 5, 5, 7], { title: 'Pencils in backpacks' }),
               remember: 'Always include a title. The number line must be labeled.' },
-            { t: 'Read a plot', html: `<p>To find how many jumped 4 feet, count the dots above 4: there are <b>3</b>. To find how many students in all, count every dot.</p>`, try: () => genLineRead() }
+            { t: 'Read a plot', html: `<p>To find how many jumped 4 feet, count the dots above 4: there are <b>3</b>.</p><p>To find how many students in all, count every dot.</p>`, try: () => genLineRead() }
           ]
         },
         {
           id: 'u1c3', name: 'Stem-and-leaf', icon: '🌿',
           cards: [
-            { t: 'Tens in the stem, ones in the leaf', html: `<p>In a stem-and-leaf plot, 3 | 2 5 5 means 32, 35, and 35. The key tells how to read it.</p>` + V.stemLeaf([32, 35, 35, 41, 44, 50], { title: 'Scores', key: 'Key: 3 | 2 means 32' }),
+            { t: 'Tens in the stem, ones in the leaf', html: `<p>In a <b class="kw">stem-and-leaf plot</b>, 3 | 2 5 5 means 32, 35, and 35.</p><p>The <b class="kw">key</b> tells how to read it.</p>` + V.stemLeaf([32, 35, 35, 41, 44, 50], { title: 'Scores', key: 'Key: 3 | 2 means 32' }),
               remember: 'List leaves from least to greatest. Include a title and a key.' },
             { t: 'Read a stem', html: `<p>Count the leaves in a row to see how many values share that stem.</p>`, try: () => genStem() }
           ]
@@ -188,18 +188,18 @@
         {
           id: 'u1c4', name: 'Center and range', icon: '⚖️',
           cards: [
-            { t: 'Mean is a fair share', html: `<p>If 3, 5, 7, and 9 stickers are put in one pile and shared equally, each person gets the mean: (3+5+7+9) ÷ 4 = <b>6</b>.</p>`,
+            { t: 'Mean is a fair share', html: `<p>If 3, 5, 7, and 9 stickers are put in one pile and shared equally, each person gets the <b class="kw">mean</b>: (3+5+7+9) ÷ 4 = <b>6</b>.</p>`,
               remember: 'Mean = total ÷ how many values.' },
-            { t: 'Median: the middle', html: `<p>Put the data <b>in order</b>, then find the middle.</p>
+            { t: 'Median: the middle', html: `<p><b class="kw">Median</b>: put the data <b>in order</b>, then find the middle.</p>
               <p>Odd count: 4, 7, 2, 9, 5 → 2, 4, <b>5</b>, 7, 9. The median is <b>5</b>.</p>
-              <p>Even count: 3, 10, 5, 8 → 3, <b>5, 8</b>, 10. Two middle values, so take their mean: (5 + 8) ÷ 2 = <b>6.5</b>.</p>`,
+              <p>Even count: 3, 10, 5, 8 → 3, <b>5, 8</b>, 10.</p><p>Two middle values, so take their mean: (5 + 8) ÷ 2 = <b>6.5</b>.</p>`,
               remember: 'Order first. Cross off one from each end until the middle is left.', try: () => genMedian() },
-            { t: 'Mode: the most common', html: `<p>The <b>mode</b> is the value that appears most often.</p>
+            { t: 'Mode: the most common', html: `<p>The <b class="kw">mode</b> is the value that appears most often.</p>
               <p>3, 5, 5, 7, 8, 8, 8 → <b>8</b> appears 3 times, so the mode is 8.</p>
-              <p>2, 2, 6, 9, 9 → 2 and 9 tie: <b>two modes</b>. 1, 4, 6, 7 → every value once: <b>no mode</b>.</p>`,
+              <p>2, 2, 6, 9, 9 → 2 and 9 tie: <b>two modes</b>.</p><p>1, 4, 6, 7 → every value once: <b>no mode</b>.</p>`,
               remember: 'A data set can have one mode, more than one mode, or no mode.', try: () => genMode() },
-            { t: 'Range: the spread', html: `<p>The <b>range</b> is greatest minus least. It tells how spread out the data is.</p>
-              <p>Plant heights 12, 19, 7, 15 cm: greatest 19, least 7. Range = 19 − 7 = <b>12</b> cm.</p>`,
+            { t: 'Range: the spread', html: `<p>The <b class="kw">range</b> is greatest minus least.</p><p>It tells how spread out the data is.</p>
+              <p>Plant heights 12, 19, 7, 15 cm: greatest 19, least 7.</p><p>Range = 19 − 7 = <b>12</b> cm.</p>`,
               remember: 'Range is one number: a difference, not "7 to 19".', try: () => genRange() },
             { t: 'All four on one data set', html: `<p>Data: <b>2, 3, 3, 5, 7</b> (points scored in 5 games).</p>` +
               `<table class="g5t"><tr><th>Measure</th><th>Question it answers</th><th>How</th><th>Answer</th></tr>
@@ -213,14 +213,14 @@
         {
           id: 'u1c5', name: 'Bar & line graphs', icon: '📊',
           cards: [
-            { t: 'Bar graphs compare groups', html: `<p>A <b>bar graph</b> compares categories. Read the top of each bar against the scale.</p>
-              <p>Favorite fruit: Apple 8, Banana 5, Grape 9, Orange 3. Grape is greatest. Grape has 9 − 3 = <b>6</b> more votes than Orange.</p>`,
+            { t: 'Bar graphs compare groups', html: `<p>A <b class="kw">bar graph</b> compares categories.</p><p>Read the top of each bar against the scale.</p>
+              <p>Favorite fruit: Apple 8, Banana 5, Grape 9, Orange 3.</p><p>Grape is greatest.</p><p>Grape has 9 − 3 = <b>6</b> more votes than Orange.</p>`,
               remember: 'Check the scale first: it may count by 2s or 5s.', try: () => genBarRead() },
-            { t: 'Double bar graphs', html: `<p>A <b>double bar graph</b> compares two groups side by side, with a key.</p>
-              <p>Books read: Grade 4 vs Grade 5. Week 1: 6 and 8. Week 2: 10 and 7. In Week 2, Grade 4 read 10 − 7 = <b>3</b> more.</p>`,
+            { t: 'Double bar graphs', html: `<p>A <b class="kw">double bar graph</b> compares two groups side by side, with a key.</p>
+              <p>Books read: Grade 4 vs Grade 5.</p><p>Week 1: 6 and 8. Week 2: 10 and 7.</p><p>In Week 2, Grade 4 read 10 − 7 = <b>3</b> more.</p>`,
               remember: 'Use the key to tell which bar is which group.', try: () => genDoubleBar() },
-            { t: 'Line graphs show change over time', html: `<p>A <b>line graph</b> connects points in time order, so you can see the trend.</p>
-              <p>Plant height (cm): Mon 2, Tue 4, Wed 5, Thu 8, Fri 9. Thursday to Friday it grew 9 − 8 = 1 cm. The biggest jump is Wed to Thu: <b>3</b> cm.</p>`,
+            { t: 'Line graphs show change over time', html: `<p>A <b class="kw">line graph</b> connects points in time order, so you can see the trend.</p>
+              <p>Plant height (cm): Mon 2, Tue 4, Wed 5, Thu 8, Fri 9.</p><p>Thursday to Friday it grew 9 − 8 = 1 cm.</p><p>The biggest jump is Wed to Thu: <b>3</b> cm.</p>`,
               remember: 'Up = increase, down = decrease, flat = no change.', try: () => genLineGraph() },
             { t: 'Pick the right graph', html: `<table class="g5t"><tr><th>Graph</th><th>Best for</th></tr>
               <tr><td>Line plot</td><td>How often each number shows up (small data set)</td></tr>
@@ -254,7 +254,7 @@
         {
           id: 'u1a1', name: 'Circle graphs', icon: '🥧',
           cards: [
-            { t: 'Parts of one whole', html: `<p>A circle graph shows how one whole splits into parts. All slices add to 100%.</p>` + V.pie([50, 30, 20], ['Pizza 50%', 'Tacos 30%', 'Pasta 20%']),
+            { t: 'Parts of one whole', html: `<p>A <b class="kw">circle graph</b> shows how one whole splits into parts.</p><p>All slices add to 100%.</p>` + V.pie([50, 30, 20], ['Pizza 50%', 'Tacos 30%', 'Pasta 20%']),
               remember: 'Circle graphs only work for parts of a whole. For change over time, use a line graph.' },
             { t: 'From percent to a count', html: `<p>If 20 students are in a club and 35% chose art, that is 0.35 × 20 = 7 students.</p>`, try: () => genCircle() }
           ]

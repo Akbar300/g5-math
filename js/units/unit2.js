@@ -56,23 +56,23 @@ var gens = {
 };
 var lessons = [
  {id:'u2L1', name:'Order of operations', icon:'➗', cards:[
-  {t:'The order', h:'<div class="big">( ) → × ÷ → + −</div><p>Parentheses first. Then multiply and divide <b>left to right</b>. Then add and subtract <b>left to right</b>.</p>', trap:'"Multiply always before divide" is WRONG. They are partners: go left to right.'},
+  {t:'The order', h:'<div class="big">( ) → × ÷ → + −</div><p><b class="kw">Parentheses</b> first.</p><p>Then multiply and divide <b>left to right</b>.</p><p>Then add and subtract <b>left to right</b>.</p>', trap:'"Multiply always before divide" is WRONG. They are partners: go left to right.'},
   {t:'Left to right, step by step', h:'', steps:['<div class="big">24 ÷ 4 × 2 + 3</div>', '<div class="big">6 × 2 + 3</div><p>÷ comes first reading left to right.</p>', '<div class="big">12 + 3 = 15</div>'], tr:gens.oo.f()}
  ]},
  {id:'u2L2', name:'Prime & composite', icon:'🔢', cards:[
-  {t:'Two kinds of numbers', h:'<p>A <b>prime</b> has exactly 2 factors: 1 and itself (7: 1, 7). A <b>composite</b> has more (12: 1, 2, 3, 4, 6, 12). The number <b>1</b> is neither.</p>', trap:'Odd does not mean prime. 9, 15, 21, 25, 27, 35, 45, 49 and 51 are all composite.'},
+  {t:'Two kinds of numbers', h:'<p>A <b class="kw">prime</b> has exactly 2 factors: 1 and itself (7: 1, 7).</p><p>A <b class="kw">composite</b> has more (12: 1, 2, 3, 4, 6, 12).</p><p>The number <b>1</b> is neither.</p>', trap:'Odd does not mean prime. 9, 15, 21, 25, 27, 35, 45, 49 and 51 are all composite.'},
   {t:'Quick tests', h:L.tbl(['Test','Means'], [['Ends in 0, 2, 4, 6, 8','divisible by 2'],['Digits add to a multiple of 3','divisible by 3'],['Ends in 0 or 5','divisible by 5']]) + '<p>51: 5 + 1 = 6, so 3 divides it: 51 = 3 × 17. Composite!</p>', tr:gens.prime.f()}
  ]},
  {id:'u2L3', name:'Patterns & machines', icon:'📈', cards:[
-  {t:'Find the rule, test it twice', h:'<p>3, 7, 11, 15, … Each term adds 4. Check every jump, not just the first one.</p><p>The SOL also asks for terms further on: the 7th term is 3 + 4 × 6 = 27.</p>', key:'Term number n: start + jump × (n − 1).'},
-  {t:'Pattern families', h:'<p>A pattern grows or shrinks by one rule. The rule is <b>add</b>, <b>subtract</b>, <b>multiply</b> or <b>divide</b>.</p>'},
-  {t:'Function machines', h:'<p>A function machine follows <b>one rule</b> for every number you put in. Put numbers in, watch what comes out, and crack the rule.</p>'},
-  {t:'Fractions and decimals in patterns', h:'<p>Patterns can use fractions and decimals too. With like denominators, only the numerators change. With decimals, line up the decimal points.</p>'},
-  {t:'Patterns in stories', h:'<p>A pattern story gives a <b>start</b> and a <b>change each time</b>. Read carefully: the start is before the first jump.</p>'},
-  {t:'Missing input', h:L.tbl(['In','2','5','?'], [['Out','8','20','36']]) + '<p>Rule: × 4. To find a missing INPUT, undo the rule: 36 ÷ 4 = <b>9</b>.</p>', trap:'Applying the rule forward to the output (36 × 4) when the INPUT is missing.', tr:gens.io.f()}
+  {t:'Find the rule, test it twice', h:'<p>3, 7, 11, 15, …</p><p>Each term adds 4.</p><p>Check every jump, not just the first one.</p><p>The SOL also asks for terms further on: the 7th term is 3 + 4 × 6 = 27.</p>', key:'Term number n: start + jump × (n − 1).'},
+  {t:'Pattern families', h:'<p>A pattern grows or shrinks by one <b class="kw">rule</b>.</p><p>The rule is <b>add</b>, <b>subtract</b>, <b>multiply</b> or <b>divide</b>.</p>'},
+  {t:'Function machines', h:'<p>A <b class="kw">function machine</b> follows <b>one rule</b> for every number you put in.</p><p>Put numbers in, watch what comes out, and crack the rule.</p>'},
+  {t:'Fractions and decimals in patterns', h:'<p>Patterns can use fractions and decimals too.</p><p>With like denominators, only the numerators change.</p><p>With decimals, line up the decimal points.</p>'},
+  {t:'Patterns in stories', h:'<p>A pattern story gives a <b>start</b> and a <b>change each time</b>.</p><p>Read carefully: the start is before the first jump.</p>'},
+  {t:'Missing input', h:L.tbl(['In','2','5','?'], [['Out','8','20','36']]) + '<p>Rule: × 4.</p><p>To find a missing INPUT, undo the rule: 36 ÷ 4 = <b>9</b>.</p>', trap:'Applying the rule forward to the output (36 × 4) when the INPUT is missing.', tr:gens.io.f()}
  ]},
  {id:'u2L4', name:'Variables & equations', icon:'🔤', cards:[
-  {t:'Expression vs equation', h:L.tbl(['Expression','Equation'], [['n + 7','n + 7 = 12'],['no equals sign','has an equals sign']]) + '<p>A variable is a letter that stands for an unknown number.</p>'},
+  {t:'Expression vs equation', h:L.tbl(['Expression','Equation'], [['n + 7','n + 7 = 12'],['no equals sign','has an equals sign']]) + '<p>A <b class="kw">variable</b> is a letter that stands for an unknown number.</p>'},
   {t:'Story to equation', h:'<p>"Tom read some pages, then 15 more. He read 42 in all."</p><div class="big">p + 15 = 42</div><p>Then solve with the opposite operation: p = 42 − 15 = 27.</p>', tr:gens.eqn.f()}
  ]}
 ];
@@ -210,25 +210,25 @@ var bridge = {
   title:'Go Further: factors, multiples & inequalities', tab:'🚀 Go Further',
   intro:'You already know prime and composite. Advanced Unit 2 adds <b>GCF</b>, <b>LCM</b>, <b>inequalities</b> and <b>two-step equations</b>, which you will use in fractions all year (LCM = common denominator!).',
   lessons:[{id:'u2B1', name:'GCF & LCM', icon:'🧩', cards:[
-    {t:'Greatest common factor', h:'<p>Factors of 18: 1, 2, 3, <b>6</b>, 9, 18<br>Factors of 24: 1, 2, 3, 4, <b>6</b>, 8, 12, 24</p><p>The biggest shared factor is <b>6</b>. Use the GCF to simplify: ' + f(18,24) + ' = ' + f(3,4) + '.</p>'},
-    {t:'Least common multiple', h:'<p>Multiples of 4: 4, 8, <b>12</b>, 16…<br>Multiples of 6: 6, <b>12</b>, 18…</p><p>LCM = 12. That is the common denominator for ' + f(1,4) + ' + ' + f(1,6) + '.</p>', trap:'4 × 6 = 24 is a common multiple, but not the LEAST.', tr:bg.lcm.f()}
+    {t:'Greatest common factor', h:'<p>Factors of 18: 1, 2, 3, <b>6</b>, 9, 18<br>Factors of 24: 1, 2, 3, 4, <b>6</b>, 8, 12, 24</p><p>The biggest shared factor is <b>6</b>, the <b class="kw">GCF</b>.</p><p>Use the GCF to simplify: ' + f(18,24) + ' = ' + f(3,4) + '.</p>'},
+    {t:'Least common multiple', h:'<p>Multiples of 4: 4, 8, <b>12</b>, 16…<br>Multiples of 6: 6, <b>12</b>, 18…</p><p><b class="kw">LCM</b> = 12.</p><p>That is the common denominator for ' + f(1,4) + ' + ' + f(1,6) + '.</p>', trap:'4 × 6 = 24 is a common multiple, but not the LEAST.', tr:bg.lcm.f()}
   ]},{id:'u2B2', name:'Inequalities', icon:'📊', cards:[
-    {t:'More than one answer', h:'<p><b>x &gt; 3</b> means "x is greater than 3". 4, 5, 10, 3.5 all work, but 3 does not.</p>' + L.tbl(['Symbol','Read it','Circle on graph'], [['&gt;','greater than','open ○'],['&lt;','less than','open ○'],['≥','greater than or equal','closed ●'],['≤','less than or equal','closed ●']])},
+    {t:'More than one answer', h:'<p><b>x &gt; 3</b> means "x is greater than 3".</p><p>4, 5, 10, 3.5 all work, but 3 does not.</p>' + L.tbl(['Symbol','Read it','Circle on graph'], [['&gt;','greater than','open ○'],['&lt;','less than','open ○'],['≥','greater than or equal','closed ●'],['≤','less than or equal','closed ●']])},
     {t:'Test the values', h:'<p>Plug each number in. Is the statement true?</p>', tr:bg.ineq.f()}
   ]},{id:'u2B3', name:'Two-step rules & jump ahead', icon:'🚀', cards:[
-    {t:'Two-step machines', h:'<p>Some machines do <b>two things</b>: multiply n first, then add or subtract. <b>2n − 1</b> with n = 3 is 6 − 1 = 5.</p><div class="big">The number in front of n is the jump.</div>', trap:'Doing the add or subtract first. In 2n + 1, multiply n by 2 first, then add 1.'},
-    {t:'Jump ahead with n', h:'<p>To find the <b>10th</b> or <b>20th</b> number, do not list them all. Put the term number in for n.</p><div class="big">3n − 1: the 10th term is 3 × 10 − 1 = 29</div>', trap:'Using n = 9 or 11 by mistake. The 10th term uses n = 10.'},
-    {t:'Patterns that grow faster', h:'<p>Some patterns have <b>growing jumps</b> (1, 2, 4, 7, 11, …: +1, +2, +3, +4) or double each time (1, 2, 4, 8, …). The squares (1, 4, 9, 16, …) grow faster still.</p>'}
+    {t:'Two-step machines', h:'<p>Some machines do <b>two things</b>: multiply n first, then add or subtract.</p><p><b>2n − 1</b> with n = 3 is 6 − 1 = 5.</p><div class="big">The number in front of n is the jump.</div>', trap:'Doing the add or subtract first. In 2n + 1, multiply n by 2 first, then add 1.'},
+    {t:'Jump ahead with n', h:'<p>To find the <b>10th</b> or <b>20th</b> number, do not list them all.</p><p>Put the term number in for n.</p><div class="big">3n − 1: the 10th term is 3 × 10 − 1 = 29</div>', trap:'Using n = 9 or 11 by mistake. The 10th term uses n = 10.'},
+    {t:'Patterns that grow faster', h:'<p>Some patterns have <b class="kw">growing jumps</b> (1, 2, 4, 7, 11, …: +1, +2, +3, +4).</p><p>Some double each time (1, 2, 4, 8, …).</p><p>The squares (1, 4, 9, 16, …) grow faster still.</p>'}
   ]},{id:'u2B4', name:'Two-step equations', icon:'⚖️', cards:[
     {t:'Words of algebra', h:'<div class="big">3x + 7 = 22</div>' + L.tbl(['Word','Here','Means'], [['variable','x','the unknown number'],['coefficient','3','the number that multiplies x'],['constant','7 and 22','numbers alone'],['term','3x, 7, 22','pieces split by + − ='],['expression','3x + 7','no equals sign'],['equation','3x + 7 = 22','has an equals sign']]),
      trap:'Calling 3x two terms. The 3 and the x are glued together by multiplying: 3x is ONE term.',
      tr:function(){ return bg.vocab.f('adv'); }},
-    {t:'Undo in reverse order', h:'<p>To build <b>2x + 3</b>, you take x, multiply by 2, <b>then</b> add 3. To find x, undo those steps <b>backward</b>: take away 3 first, then divide by 2.</p><div class="big">2x + 3 = 11</div>', viz:function(){ return undoSVG(2, 3, '+', 11, 4); },
+    {t:'Undo in reverse order', h:'<p>To build <b>2x + 3</b>, you take x, multiply by 2, <b>then</b> add 3.</p><p>To find x, undo those steps <b>backward</b>: take away 3 first, then divide by 2.</p><div class="big">2x + 3 = 11</div>', viz:function(){ return undoSVG(2, 3, '+', 11, 4); },
      steps:['Last thing done to x: + 3. Undo it: 11 − 3 = 8. Now 2x = 8.', 'First thing done to x: × 2. Undo it: 8 ÷ 2 = 4.', 'x = 4.'],
      key:'Like taking off shoes and socks: socks went on first, so they come off last.',
      trap:'Dividing first: 11 ÷ 2 = 5.5, then 5.5 − 3 = 2.5. Check: 2 × 2.5 + 3 = 8, not 11. Undo the + 3 first.',
      tr:function(){ return bg.two.f('adv', 1); }},
-    {t:'Same thing to both sides', h:'<p>An equation is a balance. Whatever you do to one side, do to the other side too, and it stays balanced.</p>' + L.tbl(['Step','Left side','Right side'], [['Start','3x − 4','14'],['+ 4 to both','3x','18'],['÷ 3 to both','x','6']]),
+    {t:'Same thing to both sides', h:'<p>An equation is a <b class="kw">balance</b>.</p><p>Whatever you do to one side, do to the other side too, and it stays balanced.</p>' + L.tbl(['Step','Left side','Right side'], [['Start','3x − 4','14'],['+ 4 to both','3x','18'],['÷ 3 to both','x','6']]),
      steps:['− 4 is undone with + 4: 14 + 4 = 18, so 3x = 18.', '× 3 is undone with ÷ 3: 18 ÷ 3 = 6.', 'x = 6.'],
      trap:'Subtracting 4 because you see a 4. The opposite of − 4 is + 4.',
      tr:function(){ return bg.two.f('adv', 2); }},
@@ -245,7 +245,7 @@ var bridge = {
      key:'Multiply or divide by a negative → flip the sign. Add or subtract → keep it.',
      trap:'Keeping the sign. −2x &gt; 6 does NOT mean x &gt; −3: x = 0 would make it 0 &gt; 6.',
      tries:[function(){ return bg.flip.f('adv', 0); }, function(){ return bg.flip.f('adv', 2); }]},
-    {t:'Test the values', h:'<p>When in doubt, put numbers in. Every value that makes the original inequality true belongs in the answer.</p>', tr:function(){ return bg.flip.f('adv', 1); }}
+    {t:'Test the values', h:'<p>When in doubt, put numbers in.</p><p>Every value that makes the original inequality true belongs in the answer.</p>', tr:function(){ return bg.flip.f('adv', 1); }}
   ]}],
   gens:bg, repIds:['gcf','lcm','ineq','vocab','two','flip'],
   next:'Stay in the Advanced (Go Further) path of this unit for more practice.'

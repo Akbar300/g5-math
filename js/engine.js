@@ -207,6 +207,84 @@
     walk(root);
   }
 
+  /* Big idea text: keep each equation step on one line, break only before = ≈ → < > (or before + − once a
+     step is long), and keep worked math after "label:" together (it wraps below the label only when needed).
+     "x² + 3x for x = −2: (−2)² + 3(−2) = 4 − 6 = −2."  →  x² + 3x for x = −2:
+                                                            (−2)² + 3(−2) = 4 − 6 = −2. */
+  const NM_OP = /^[−\-+×÷=≈<>≤≥→·]$/, NM_BRK = /^[=≈→<>≤≥]$/, NM_PM = /^[+−\-]$/;
+  const NM_WORD = /^[\w²³¹⁰⁴⁵⁶⁷⁸⁹⁻().,−\-+×÷=≈\/|°%$√·′π…]+$/;
+  const NM_UNIT = /^(mm|cm|m|km|in|ft|yd|mi|g|kg|mg|lb|oz|mL|L|cm²|m²|km²|in²|ft²|yd²|cm³|m³|in³|ft³|units?|square|cubic|degrees?|°F|°C)[.,;:!?)]*$/;
+  function nmCore(tok) { return tok.replace(/\u00a0/g, '').replace(/[.,;:!?]+$/, ''); }
+  function nmIsMath(tok, prev, next) {
+    const c = nmCore(tok);
+    if (!c) return false;
+    if (NM_OP.test(c)) return true;
+    if (/[\d²³⁻√π]/.test(c) && NM_WORD.test(c)) return true;
+    if (/^[a-zA-Zπ]$/.test(c)) return [prev, next].some((n) => n && NM_OP.test(nmCore(n)));
+    return false;
+  }
+  function niceMath(root) {
+    const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const walk = (node) => {
+      if (node.nodeType === 1) { if (node.matches && node.matches('script,style,svg,code,table,.paper,.callout-k,.frac,.mix')) return; [...node.childNodes].forEach(walk); return; }
+      if (node.nodeType !== 3 || !/[\d+−×÷=]/.test(node.nodeValue || '')) return;
+      let t = node.nodeValue, edge = false;
+      /* Next to a stacked fraction or <b>: never break right after an operator, nor right before + − × ÷. */
+      const el = (n) => n && n.nodeType === 1;
+      if (el(node.nextSibling) && /[+−\-×÷=≈<>≤≥→] $/.test(t)) { t = t.slice(0, -1) + '\u00a0'; edge = true; }
+      if (el(node.previousSibling) && /^ [+−\-×÷·]/.test(t)) { t = '\u00a0' + t.slice(1); edge = true; }
+      const parts = t.split(/( +)/), toks = [];
+      for (let i = 0; i < parts.length; i += 2) toks.push(parts[i]);
+      const math = toks.map((k, i) => nmIsMath(k, toks[i - 1], toks[i + 1]));
+      let out = esc(toks[0]), seg = toks[0].length, changed = edge, run = false;
+      for (let i = 1; i < toks.length; i++) {
+        const prev = toks[i - 1], cur = toks[i], sp = parts[2 * i - 1];
+        let joint = sp;
+        if (run && !math[i]) { out += '</span>'; run = false; }
+        /* "label: math" keeps the math as one inline-block: it drops to the next line only when it does not fit
+           beside the label (phones), and stays on the label's line when there is room (wide screens). */
+        if (!run && /:$/.test(prev) && math[i] && toks.slice(i, i + 12).some((k) => NM_BRK.test(nmCore(k)))) { joint = sp + '<span class="nm-run">'; run = true; seg = 0; changed = true; }
+        else if (cur && NM_OP.test(nmCore(prev))) { joint = '\u00a0'; changed = true; }   // never end a line on an operator
+        else if (!math[i - 1] && cur && NM_BRK.test(nmCore(cur)) && !/[.,;:!?)]$/.test(prev)) { joint = '\u00a0'; changed = true; }   // "down = decrease": word and sign stay together
+        else if (math[i - 1] && NM_UNIT.test(cur)) { joint = '\u00a0'; changed = true; }   // "12 cm": a unit stays with its number
+        else if (math[i - 1] && math[i] && cur && !(/[,;]$/.test(prev) && !/^\([^)]*$/.test(prev))) {   // lists break after commas; (0, 0) stays together
+          const c = nmCore(cur);
+          if (c === '→' || (NM_BRK.test(c) && seg > 14) || (NM_PM.test(c) && seg > 20)) seg = 0;   // short a = b stays together; → always may start a new line
+          else { joint = '\u00a0'; changed = true; }
+        } else seg = 0;
+        seg += cur.length + 1;
+        out += joint + esc(cur);
+      }
+      if (run) out += '</span>';
+      if (!changed) return;
+      const holder = document.createElement('span'); holder.innerHTML = out;
+      const parent = node.parentNode;
+      while (holder.firstChild) parent.insertBefore(holder.firstChild, node);
+      parent.removeChild(node);
+    };
+    walk(root);
+    /* Keep "fraction = fraction" (and × ÷ + − chains of stacked fractions) on one line. */
+    root.querySelectorAll('.frac,.mix').forEach((f) => {
+      if (f.closest('.nw')) return;
+      const isF = (n) => n && n.nodeType === 1 && n.matches('.frac,.mix');
+      const isOp = (n) => n && n.nodeType === 3 && /^[\s\u00a0]*[=×÷+−\-<>≈→·][\s\u00a0]*$/.test(n.nodeValue);
+      const chain = [f];
+      let n = f.nextSibling;
+      while (isOp(n) && isF(n.nextSibling)) { chain.push(n, n.nextSibling); n = n.nextSibling.nextSibling; }
+      /* Also pull in one operand + sign on each side: "8 × ½" and "½ = 12" never split at the fraction. */
+      const pv = f.previousSibling, last = chain[chain.length - 1], nx = last.nextSibling;
+      const pm = pv && pv.nodeType === 3 ? pv.nodeValue.match(/[^\s\u00a0]+[\s\u00a0]*[=×÷+−\-<>≈→·][\s\u00a0]*$/) : null;
+      const nm = nx && nx.nodeType === 3 ? nx.nodeValue.match(/^[\s\u00a0]*[=×÷+−\-<>≈→·][\s\u00a0]*[^\s\u00a0]+/) : null;
+      if (chain.length < 3 && !pm && !nm) return;
+      const box = document.createElement('span'); box.className = 'nw';
+      f.parentNode.insertBefore(box, f);
+      if (pm) { pv.nodeValue = pv.nodeValue.slice(0, pm.index); box.appendChild(document.createTextNode(pm[0])); }
+      chain.forEach((x) => box.appendChild(x));
+      if (nm) { nx.nodeValue = nx.nodeValue.slice(nm[0].length); box.appendChild(document.createTextNode(nm[0])); }
+    });
+    return root;
+  }
+
   function formatHTML(html) {
     const box = document.createElement('div');
     box.innerHTML = String(html == null ? '' : html);
@@ -1279,10 +1357,11 @@ function paperDivide(dividend, divisor) {
           const explain = document.createElement('div');
           explain.className = 'lesson-explain';
           explain.innerHTML = c.html;
+          niceMath(explain);
           s1.bd.appendChild(explain);
         }
         if (c.remember) {
-          const r = document.createElement('div'); r.className = 'remember'; r.innerHTML = '<span class="callout-k">Remember</span>' + c.remember; s1.bd.appendChild(r);
+          const r = document.createElement('div'); r.className = 'remember'; r.innerHTML = '<span class="callout-k">Remember</span>' + c.remember; niceMath(r); s1.bd.appendChild(r);
         }
         main.appendChild(s1.sec);
       }

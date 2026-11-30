@@ -95,11 +95,11 @@ var gens = {
 };
 var lessons = [
  {id:'u11L1', name:'Plotting points', icon:'📍', cards:[
-  {t:'Across, then up', h:V.plane([{x:3, y:5, label:'P', guide:true}], {n:8}) + '<div class="big">P = (3, 5)</div><p>The first number (x) tells how far <b>across</b>. The second (y) tells how far <b>up</b>. Start at the origin (0, 0).</p>', trap:'(3, 5) and (5, 3) are different points.'},
+  {t:'Across, then up', h:V.plane([{x:3, y:5, label:'P', guide:true}], {n:8}) + '<div class="big">P = (3, 5)</div><p>The first number (x) tells how far <b>across</b>.</p><p>The second (y) tells how far <b>up</b>.</p><p>Start at the <b class="kw">origin</b> (0, 0).</p>', trap:'(3, 5) and (5, 3) are different points.'},
   {t:'Your turn', h:'', tr:gens.read.f()}
  ]},
  {id:'u11L2', name:'Graphs that tell stories', icon:'📈', cards:[
-  {t:'Patterns make lines', h:'<p>Save $3 each week: (1, 3), (2, 6), (3, 9)… The points line up because the pattern adds the same amount each time.</p>', tr:gens.table.f()}
+  {t:'Patterns make lines', h:'<p>Save $3 each week: (1, 3), (2, 6), (3, 9)…</p><p>The points line up because the pattern adds the same amount each time.</p>', tr:gens.table.f()}
  ]}
 ];
 var test = [
@@ -192,11 +192,11 @@ var bridge = {
      steps:['Width (same y): from −3 to 4 is 3 + 4 = 7 units.', 'Height (same x): from −1 to 2 is 1 + 2 = 3 units.', 'Perimeter = 7 + 3 + 7 + 3 = 20. Area = 7 × 3 = 21 square units.'],
      trap:'Using 4 − 3 = 1 for the width. The rectangle crosses the y-axis, so add the two parts.',
      tries:[function(){ return bg.qpoly.f('adv', 1); }, function(){ return bg.qpoly.f('adv', 0); }]},
-    {t:'Find the missing corner', h:'<p>A rectangle\'s corners share x-values in pairs and y-values in pairs. Three corners: (−2, 3), (5, 3), (5, −4). The fourth takes the x of one and the y of another: <b>(−2, −4)</b>.</p>',
+    {t:'Find the missing corner', h:'<p>A rectangle\'s corners share x-values in pairs and y-values in pairs.</p><p>Three corners: (−2, 3), (5, 3), (5, −4).</p><p>The fourth takes the x of one and the y of another: <b>(−2, −4)</b>.</p>',
      aap:'Right triangles work too: (−2, −1), (4, −1), (−2, 3) has base 6 and height 4, so area = ½ × 6 × 4 = 12.',
      tries:[function(){ return bg.qpoly.f('adv', 2); }, function(){ return bg.qpoly.f('adv', 3); }]}
   ]},{id:'u11B4', name:'Reflections', icon:'🪞', cards:[
-    {t:'Flip over an axis', h:'<p>A reflection is a <b>mirror flip</b>. The axis is the mirror.</p>', viz:function(){ return planeDraw([[3, 2, 'P (3, 2)'], [-3, 2, '(−3, 2)']], {mirror:'y'}); },
+    {t:'Flip over an axis', h:'<p>A <b class="kw">reflection</b> is a <b>mirror flip</b>.</p><p>The axis is the mirror.</p>', viz:function(){ return planeDraw([[3, 2, 'P (3, 2)'], [-3, 2, '(−3, 2)']], {mirror:'y'}); },
      steps:['Over the <b>y-axis</b>: left ↔ right. x changes sign: (3, 2) → (−3, 2).', 'Over the <b>x-axis</b>: up ↔ down. y changes sign: (3, 2) → (3, −2).', 'The point and its image are the same distance from the mirror.'],
      trap:'Changing both signs. (3, 2) → (−3, −2) is not a reflection over one axis.',
      tr:function(){ return bg.refl.f('adv', 0); }},
@@ -205,17 +205,17 @@ var bridge = {
      aap:'A point and its reflection are 2 × its distance from the mirror apart: (5, 3) and (−5, 3) are 10 units apart.',
      tries:[function(){ return bg.refl.f('adv', 1); }, function(){ return bg.refl.f('adv', 3); }]}
   ]},{id:'u11B5', name:'Symmetry & regular polygons', icon:'⬡', cards:[
-    {t:'Lines of symmetry', h:'<p>A <b>line of symmetry</b> folds a shape into two halves that match exactly. Each half is the reflection of the other.</p><p style="text-align:center">' + shapeSVG('square', true) + shapeSVG('rectangle', true) + shapeSVG('isosceles triangle', true) + shapeSVG('parallelogram', true) + '</p>' + L.tbl(['Shape','Lines of symmetry'], [['square','4'],['rectangle','2'],['isosceles triangle','1'],['parallelogram','0']]),
+    {t:'Lines of symmetry', h:'<p>A <b class="kw">line of symmetry</b> folds a shape into two halves that match exactly.</p><p>Each half is the reflection of the other.</p><p style="text-align:center">' + shapeSVG('square', true) + shapeSVG('rectangle', true) + shapeSVG('isosceles triangle', true) + shapeSVG('parallelogram', true) + '</p>' + L.tbl(['Shape','Lines of symmetry'], [['square','4'],['rectangle','2'],['isosceles triangle','1'],['parallelogram','0']]),
      trap:'Counting the diagonals of a rectangle or a parallelogram. Fold on a diagonal and the halves do not match.',
      tr:function(){ return bg.symm.f('adv', 0); }},
-    {t:'Regular polygons', h:'<p>A polygon is <b>regular</b> when <b>all sides</b> are equal <b>and all angles</b> are equal.</p><p style="text-align:center">' + shapeSVG('equilateral triangle', true) + shapeSVG('square', true) + shapeSVG('regular pentagon', true) + shapeSVG('regular hexagon', true) + '</p>',
+    {t:'Regular polygons', h:'<p>A polygon is <b class="kw">regular</b> when <b>all sides</b> are equal <b>and all angles</b> are equal.</p><p style="text-align:center">' + shapeSVG('equilateral triangle', true) + shapeSVG('square', true) + shapeSVG('regular pentagon', true) + shapeSVG('regular hexagon', true) + '</p>',
      key:'A regular polygon with n sides has n lines of symmetry: 3, 4, 5, 6 …',
      trap:'A rhombus has equal sides but not equal angles, and a rectangle has equal angles but not equal sides. Neither is regular.',
      tries:[function(){ return bg.symm.f('adv', 1); }, function(){ return bg.symm.f('adv', 2); }]},
     {t:'Symmetry on the grid', h:'<p>A shape that is symmetric across the y-axis has matching corners like (−3, 2) and (3, 2): the same as a reflection.</p>', viz:function(){ return planeDraw([[-3, 2, '(−3, 2)'], [3, 2, '(3, 2)'], [0, 5, ''], [-2, -2, ''], [2, -2, '']], {poly:[[0, 5], [3, 2], [2, -2], [-2, -2], [-3, 2]], mirror:'y'}); },
      tr:function(){ return bg.symm.f('adv', 3); }}
   ]},{id:'u11B6', name:'Go Further: dilations', icon:'🔍', cards:[
-    {t:'Grow from the origin', h:'<p>A <b>dilation</b> makes a shape bigger or smaller from a center point. From the origin, multiply <b>both</b> coordinates by the <b>scale factor</b>.</p>', viz:function(){ return planeDraw([[3, 2, 'A (3, 2)'], [6, 4, 'A′ (6, 4)']], {poly:[[2, 2], [6, 2], [6, 4], [2, 4]], segs:[[1, 1, 3, 1], [3, 1, 3, 2], [3, 2, 1, 2], [1, 2, 1, 1]]}); },
+    {t:'Grow from the origin', h:'<p>A <b class="kw">dilation</b> makes a shape bigger or smaller from a center point.</p><p>From the origin, multiply <b>both</b> coordinates by the <b>scale factor</b>.</p>', viz:function(){ return planeDraw([[3, 2, 'A (3, 2)'], [6, 4, 'A′ (6, 4)']], {poly:[[2, 2], [6, 2], [6, 4], [2, 4]], segs:[[1, 1, 3, 1], [3, 1, 3, 2], [3, 2, 1, 2], [1, 2, 1, 1]]}); },
      steps:['Scale factor 2: (1, 1) → (2, 2), (3, 1) → (6, 2), and A (3, 2) → A′ (6, 4).', 'Every side doubles: a side of 2 becomes 4.', 'The shape keeps its angles; only the size changes.'],
      trap:'Adding the scale factor: (1, 1) → (3, 3). A dilation multiplies.',
      tries:[function(){ return bg.dil.f('adv', 0); }, function(){ return bg.dil.f('adv', 1); }]},

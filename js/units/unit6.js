@@ -4,12 +4,12 @@
 var L = V2L, mc = L.mc;
 var lessons = [
  {id:'u6L1', name:'The metric ladder', icon:'🪜', cards:[
-  {t:'Everything is powers of 10', h:L.tbl(['Unit','How many'], [['1 kilometer (km)','1000 meters'],['1 meter (m)','100 centimeters'],['1 centimeter (cm)','10 millimeters'],['1 kilogram (kg)','1000 grams'],['1 liter (L)','1000 milliliters']]) + '<p><b>kilo</b> = 1000, <b>centi</b> = one hundredth, <b>milli</b> = one thousandth.</p>', key:'On the SOL the equivalence is given to you (like 1 m = 100 cm). Your job is to use it the right way.'},
+  {t:'Everything is powers of 10', h:L.tbl(['Unit','How many'], [['1 kilometer (km)','1000 meters'],['1 meter (m)','100 centimeters'],['1 centimeter (cm)','10 millimeters'],['1 kilogram (kg)','1000 grams'],['1 liter (L)','1000 milliliters']]) + '<p><b class="kw">kilo</b> = 1000</p><p><b class="kw">centi</b> = one hundredth</p><p><b class="kw">milli</b> = one thousandth</p>', key:'On the SOL the equivalence is given to you (like 1 m = 100 cm). Your job is to use it the right way.'},
   {t:'Big unit → small unit: multiply', h:'<p>Going to a <b>smaller</b> unit, you need <b>more</b> of them, so multiply.</p><div class="big">3.5 m = 3.5 × 100 = 350 cm</div>', trap:'Dividing when you should multiply. Ask: should the number get bigger or smaller?'},
   {t:'Small unit → big unit: divide', h:'<div class="big">2400 g = 2400 ÷ 1000 = 2.4 kg</div><p>Fewer of the big units, so the number gets smaller.</p>', tr:{type:'num', q:'1 kilogram = 1000 grams. How many kilograms is 3750 grams?', a:3.75, why:'Small → big: divide. 3750 ÷ 1000 = 3.75 kg.'}}
  ]},
  {id:'u6L2', name:'Choose the unit', icon:'📏', cards:[
-  {t:'Benchmarks', h:'<p>A benchmark is a real thing you already know the size of. Use it to judge whether an answer is reasonable and to pick the right unit.</p>' + L.tbl(['About…','is'], [['1 millimeter','the thickness of a dime'],['1 centimeter','the width of a fingernail'],['1 meter','a big step / a doorknob\'s height'],['1 kilometer','a 12-minute walk'],['1 gram','a paper clip'],['1 kilogram','a textbook'],['1 milliliter','a few drops'],['1 liter','a big water bottle']])},
+  {t:'Benchmarks', h:'<p>A <b class="kw">benchmark</b> is a real thing you already know the size of.</p><p>Use it to judge whether an answer is reasonable and to pick the right unit.</p>' + L.tbl(['About…','is'], [['1 millimeter','the thickness of a dime'],['1 centimeter','the width of a fingernail'],['1 meter','a big step / a doorknob\'s height'],['1 kilometer','a 12-minute walk'],['1 gram','a paper clip'],['1 kilogram','a textbook'],['1 milliliter','a few drops'],['1 liter','a big water bottle']])},
   {t:'Pick the best unit', h:'', tr:mc('Which unit is best for the mass of a dog?', 'kilograms', [['grams', 'A dog is much heavier than a paper clip. Grams would be a huge number.'], ['liters', 'Liters measure liquid volume, not mass.'], ['centimeters', 'That measures length.']], 'A dog weighs about as much as 10-30 textbooks, so kilograms.')}
  ]},
  {id:'u6L3', name:'Multi-step problems', icon:'🧩', cards:[
@@ -38,8 +38,8 @@ var bridge = {
   title:'Go Further: conversions are ratios', tab:'🚀 Go Further',
   intro:'Every metric conversion is a <b>ratio</b>: 1 m : 100 cm. Advanced Unit 8 (Proportional Reasoning) builds on exactly this with <b>unit rates</b> and <b>ratio tables</b>. Proportions and the better buy are in Unit 4 Advanced, with the other ratio lessons.',
   lessons:[{id:'u6B1', name:'Unit rates', icon:'⚡', cards:[
-    {t:'A conversion table is a ratio table', h:L.tbl(['m','1','2','5','7'], [['cm','100','200','500','700']]) + '<p>Each column is the same ratio. "100 cm per 1 m" is a <b>unit rate</b>.</p>'},
-    {t:'Rates for one', h:'<p>A car drives 180 km in 3 hours. Unit rate: 180 ÷ 3 = <b>60 km per hour</b>.</p>', tr:bg.urate.f()}
+    {t:'A conversion table is a ratio table', h:L.tbl(['m','1','2','5','7'], [['cm','100','200','500','700']]) + '<p>Each column is the same ratio.</p><p>"100 cm per 1 m" is a <b class="kw">unit rate</b>.</p>'},
+    {t:'Rates for one', h:'<p>A car drives 180 km in 3 hours.</p><p><b class="kw">Unit rate</b>: 180 ÷ 3 = <b>60 km per hour</b>.</p>', tr:bg.urate.f()}
 
   ]}],
   gens:bg, repIds:['urate','rtab'],

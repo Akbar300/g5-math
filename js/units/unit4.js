@@ -790,16 +790,16 @@
           cards: [
             {
               t: 'One whole, cut into 100',
-              html: `<p>This square is one whole. It is cut into 100 equal tiny squares. Each tiny square is one hundredth, or ${fr(1, 100)}, or 0.01.</p>`
+              html: `<p>This square is one whole.</p><p>It is cut into 100 equal tiny squares.</p><p>Each tiny square is one <b class="kw">hundredth</b>, or ${fr(1, 100)}, or 0.01.</p>`
             },
             {
               t: 'Twenty hundredths',
-              html: `<p>20 tiny squares are shaded. That is 20 hundredths = ${fr(20, 100)} = ${fr(1, 5)} = <b>0.20</b> or <b>0.2</b>.</p>`,
+              html: `<p>20 tiny squares are shaded.</p><p>That is 20 hundredths = ${fr(20, 100)} = ${fr(1, 5)} = <b>0.20</b> or <b>0.2</b>.</p>`,
               remember: 'Trailing zeros after the decimal point do not change the value: 0.20 = 0.2.'
             },
             {
               t: 'Tenths sit in the first place',
-              html: `<p>In <b>0.47</b>, the 4 is 4 tenths and the 7 is 7 hundredths. Together they are ${fr(47, 100)}.</p>`,
+              html: `<p>In <b>0.47</b>, the 4 is 4 tenths and the 7 is 7 hundredths.</p><p>Together they are ${fr(47, 100)}.</p>`,
               try: () => genD2F()
             }
           ]
@@ -844,7 +844,7 @@
             },
             {
               t: 'Thirds repeat',
-              html: `<p>Thirds are repeating decimals. The 3s and 6s go on forever. On a test you can leave the answer as a fraction, or write three decimal digits.</p>
+              html: `<p>Thirds are <b class="kw">repeating decimals</b>.</p><p>The 3s and 6s go on forever.</p><p>On a test you can leave the answer as a fraction, or write three decimal digits.</p>
                     <div class="eq-tbl-wrap"><table class="eq-tbl">
                       <tbody>
                         <tr><th>Fraction</th><td>${fr(1, 3)}</td><td>${fr(2, 3)}</td><td>${fr(3, 3)}</td></tr>
@@ -864,7 +864,7 @@
             {
               t: 'A point has more than one name',
               html: V.numberLine(0, 1, [{ pos: 0.75, label: '0.75', color: '#e85d04' }]) +
-                    `<p>That same point is also ${fr(3, 4)}, ${fr(6, 8)}, and ${fr(75, 100)}. If two names sit on the same point, they are equal.</p>`,
+                    `<p>That same point is also ${fr(3, 4)}, ${fr(6, 8)}, and ${fr(75, 100)}.</p><p>If two names sit on the same point, they are equal.</p>`,
               try: () => genCompareEq(),
               remember: 'To check equality, rename both as hundredths (or as decimals) and see if they match.'
             }
@@ -875,14 +875,14 @@
           cards: [
             {
               t: 'Two amounts, in order',
-              html: `<p>A ratio compares two amounts, in order. 3 red tiles to 5 blue tiles is <b>3 : 5</b>. You can also write 3 to 5 or ${fr(3, 5)}.</p>
-                     <p>Order matters: 3 : 5 is not the same as 5 : 3.</p>`,
+              html: `<p>A <b class="kw">ratio</b> compares two amounts, in order.</p><p>3 red tiles to 5 blue tiles is <b>3 : 5</b>.</p><p>You can also write 3 to 5 or ${fr(3, 5)}.</p>
+                     <p><b class="kw">Order matters</b>: 3 : 5 is not the same as 5 : 3.</p>`,
               try: () => genRatioCore(),
               remember: 'Write the amounts in the same order as the words.'
             },
             {
               t: 'Equivalent ratios scale together',
-              html: `<p>3 : 5, 6 : 10, and 9 : 15 are the same comparison. Multiply (or divide) <b>both</b> parts by the same number.</p>`,
+              html: `<p>3 : 5, 6 : 10, and 9 : 15 are the same comparison.</p><p>Multiply (or divide) <b>both</b> parts by the same number.</p>`,
               try: () => genRatioCore(),
               remember: 'If you change only one part, the ratio is no longer equivalent.'
             }
@@ -893,7 +893,7 @@
           cards: [
             {
               t: 'Percent means per 100',
-              html: `<p>Percent means “per hundred.” ${fr(1, 4)} = 0.25 = 25 hundredths = <b>25%</b>.</p>
+              html: `<p><b class="kw">Percent</b> means “per hundred.”</p><p>${fr(1, 4)} = 0.25 = 25 hundredths = <b>25%</b>.</p>
                      <p>A hundredths grid makes this easy to see: 25 shaded squares out of 100 is 25%.</p>`,
               try: () => genPercentCore(),
               remember: 'Fraction, decimal, and percent can name the exact same amount. Unit 7 goes further with ordering and circle graphs.'
@@ -907,21 +907,21 @@
             },
             {
               t: 'Percent of a number: 10% steps',
-              html: `<p>30% of 80: the whole bar is 100% = 80. Cut it into 10 parts, so 10% = 80 ÷ 10 = 8. Then 30% is 3 parts: 8 + 8 + 8 = <b>24</b>.</p>`,
+              html: `<p>30% of 80: the whole bar is 100% = 80.</p><p>Cut it into 10 parts, so 10% = 80 ÷ 10 = 8.</p><p>Then 30% is 3 parts: 8 + 8 + 8 = <b>24</b>.</p>`,
               watch: { id: 'pctof', p: 30, n: 80 },
               try: () => genPctOf(),
               remember: 'Find 10% first (divide by 10), then count up the 10% parts you need.'
             },
             {
               t: 'Percent of a number: friendly fractions',
-              html: `<p>50% is ${fr(1, 2)}, 25% is ${fr(1, 4)}, 75% is ${fr(3, 4)}. 25% of 80: cut 80 into 4 parts, 20 each, so the answer is <b>20</b>.</p>`,
+              html: `<p>50% is ${fr(1, 2)}, 25% is ${fr(1, 4)}, 75% is ${fr(3, 4)}.</p><p>25% of 80: cut 80 into 4 parts, 20 each, so the answer is <b>20</b>.</p>`,
               watch: { id: 'pctof', p: 25, n: 80, wrong: '25' },
               try: () => genPctOf(),
               remember: '25% of 80 is not 25. The answer is always a part of the whole, so it is less than 80.'
             },
             {
               t: 'Percent of a number: 5% is half of 10%',
-              html: `<p>15% of 60: 10% = 6, so 5% = 3. 15% = 10% + 5% = 6 + 3 = <b>9</b>.</p>`,
+              html: `<p>15% of 60: 10% = 6, so 5% = 3.</p><p>15% = 10% + 5% = 6 + 3 = <b>9</b>.</p>`,
               watch: { id: 'pctof', p: 15, n: 60 },
               try: () => genPctOf()
             }
@@ -951,12 +951,12 @@
           cards: [
             {
               t: 'A ratio compares two amounts',
-              html: `<p>If a team has 3 red jerseys and 5 blue ones, the ratio of red to blue is <b>3 : 5</b>. You can also write it as ${fr(3, 5)}.</p>
-                     <p>Order matters: 3 : 5 is not the same as 5 : 3.</p>`
+              html: `<p>If a team has 3 red jerseys and 5 blue ones, the <b class="kw">ratio</b> of red to blue is <b>3 : 5</b>.</p><p>You can also write it as ${fr(3, 5)}.</p>
+                     <p><b class="kw">Order matters</b>: 3 : 5 is not the same as 5 : 3.</p>`
             },
             {
               t: 'Equivalent ratios scale together',
-              html: `<p>3 : 5, 6 : 10, and 9 : 15 are the same comparison. You multiply (or divide) <b>both</b> parts by the same number.</p>`,
+              html: `<p>3 : 5, 6 : 10, and 9 : 15 are the same comparison.</p><p>You multiply (or divide) <b>both</b> parts by the same number.</p>`,
               try: () => genRatio(),
               remember: 'If you change only one part, the ratio is no longer equivalent.'
             }
@@ -967,7 +967,7 @@
           cards: [
             {
               t: 'A table of equal ratios',
-              html: `<p>Each column is a scaled copy of the first pair. If juice mix is 2 cups concentrate to 5 cups water, then 4 to 10 and 6 to 15 stay tasty in the same way.</p>`,
+              html: `<p>Each column is a scaled copy of the first pair.</p><p>If juice mix is 2 cups concentrate to 5 cups water, then 4 to 10 and 6 to 15 stay tasty in the same way.</p>`,
               try: () => genRatioTable()
             }
           ]
@@ -977,12 +977,12 @@
           cards: [
             {
               t: 'Out of 100',
-              html: `<p>Percent means “per hundred.” ${fr(3, 4)} = 0.75 = 75 hundredths = <b>75%</b>.</p>`,
+              html: `<p><b class="kw">Percent</b> means “per hundred.”</p><p>${fr(3, 4)} = 0.75 = 75 hundredths = <b>75%</b>.</p>`,
               remember: 'Fraction, decimal, and percent can name the exact same amount.'
             },
             {
               t: 'Mixed numbers greater than 100%',
-              html: `<p>${mixed(1, 1, 2)} = 1.5 = <b>150%</b>. More than one whole is more than 100%.</p>`,
+              html: `<p>${mixed(1, 1, 2)} = 1.5 = <b>150%</b>.</p><p>More than one whole is more than 100%.</p>`,
               try: () => genPercent()
             }
           ]
@@ -1078,14 +1078,14 @@
     buy: {name:'Better buy', f:function(lv, kind){ return buyQ(lv, kind); }}
   };
   var lesson = {id:'u4a5', name:'Proportions & better buy', icon:'🏷️', cards:[
-    {t:'Missing value: find the rate for one', html:L.tbl(['hours','2','5','8'], [['miles','90','?','?']]) + '<p>Rate for one: 90 ÷ 2 = <b>45 miles per hour</b>. Then 5 × 45 = 225 and 8 × 45 = 360.</p>' + '<p class="note">The rate for one is a <b>unit rate</b>. More practice: <a href="unit6.html">Unit 6, Advanced: Unit rates</a>.</p>',
+    {t:'Missing value: find the rate for one', html:L.tbl(['hours','2','5','8'], [['miles','90','?','?']]) + '<p>Rate for one: 90 ÷ 2 = <b>45 miles per hour</b>.</p><p>Then 5 × 45 = 225 and 8 × 45 = 360.</p>' + '<p class="note">The rate for one is a <b class="kw">unit rate</b>. More practice: <a href="unit6.html">Unit 6, Advanced: Unit rates</a>.</p>',
      steps:['Find the rate for 1: divide the bottom by the top in a full column.', 'Multiply that rate by the new top number.', 'Check: 225 ÷ 5 = 45, the same rate.'],
      trap:'Adding instead of multiplying: 2 → 5 is + 3, but 90 + 3 = 93 is wrong. A proportion keeps the same rate, not the same difference.',
      tries:[function(){ return gens.prop.f('adv', 0); }, function(){ return gens.prop.f('adv', 1); }]},
-    {t:'Is it proportional?', html:'<p>A table is <b>proportional</b> when y ÷ x is the <b>same in every column</b>.</p>' + L.tbl(['x','1','2','4'], [['y','3','6','12']]) + '<p>3 ÷ 1 = 6 ÷ 2 = 12 ÷ 4 = 3. Yes! On a graph it is a straight line through (0, 0).</p>',
+    {t:'Is it proportional?', html:'<p>A table is <b class="kw">proportional</b> when y ÷ x is the <b>same in every column</b>.</p>' + L.tbl(['x','1','2','4'], [['y','3','6','12']]) + '<p>3 ÷ 1 = 6 ÷ 2 = 12 ÷ 4 = 3. Yes!</p><p>On a graph it is a straight line through (0, 0).</p>',
      trap:'A table that always goes up is not automatically proportional. x = 1, 2, 3 with y = 5, 7, 9 goes up, but 5 ÷ 1 is not 7 ÷ 2.',
      tries:[function(){ return gens.prop.f('adv', 2); }, function(){ return gens.prop.f('adv', 3); }]},
-    {t:'Better buy: price for one', html:'<p>Store A: 3 notebooks for $2.40. Store B: 5 notebooks for $3.75.</p>' + L.tbl(['Store','Price for one'], [['A','$2.40 ÷ 3 = $0.80'],['B','$3.75 ÷ 5 = <b>$0.75</b>']]) + '<p>B costs less for each notebook, so <b>B is the better buy</b>.</p>',
+    {t:'Better buy: price for one', html:'<p>Store A: 3 notebooks for $2.40.</p><p>Store B: 5 notebooks for $3.75.</p>' + L.tbl(['Store','Price for one'], [['A','$2.40 ÷ 3 = $0.80'],['B','$3.75 ÷ 5 = <b>$0.75</b>']]) + '<p>B costs less for each notebook, so <b>B is the better buy</b>.</p>',
      remember:'Better buy = lower price for ONE. Divide the price by how many.',
      trap:'Picking the smaller total. $2.40 is less than $3.75, but it buys fewer notebooks.',
      aap:'Compare without dividing. Make the amounts match: 15 notebooks cost 5 × $2.40 = $12 at A, and 3 × $3.75 = $11.25 at B.',
@@ -1145,7 +1145,7 @@
       steps: ['Each pair (x, y) from the table becomes a point.', '0 hours means 0 miles, so the line starts at (0, 0).', 'Every step right 1 goes up 3: the unit rate.'],
       trap: 'Starting the line at (1, 3). A ratio table includes (0, 0): no time, no miles.',
       tries: [function () { return gens.rgraph.f('adv', 0); }, function () { return gens.rgraph.f('adv', 1); }] },
-    { t: 'Proportional means through (0, 0)', html: '<p>Two plans: Plan A costs $2 per game. Plan B costs $2 per game <b>plus</b> a $3 sign-up fee.</p>',
+    { t: 'Proportional means through (0, 0)', html: '<p>Two plans:</p><p>Plan A costs $2 per game.</p><p>Plan B costs $2 per game <b>plus</b> a $3 sign-up fee.</p>',
       viz: function () { return graph([[2, 4, 'A'], [2, 7, 'B']], [{ m: 2, b: 0 }, { m: 2, b: 3, dash: true }], 12); },
       steps: ['Plan A (solid) is a straight line through (0, 0): proportional, y = 2 × x.', 'Plan B (dashed) is straight but starts at (0, 3): not proportional.', 'Test any point: on A, y ÷ x is always 2. On B it changes.'],
       remember: 'Proportional graph = straight line through (0, 0). Both parts matter.',
@@ -1180,11 +1180,11 @@
   }
   var gens = { slope: { name: 'y = mx (Go Further)', f: function (lv, kind) { return slopeQ(lv, kind); } } };
   var lesson = { id: 'u4a7', name: 'Go Further: y = mx', icon: '📐', cards: [
-    { t: 'The rule of a proportional graph', html: L.tbl(['x', '1', '2', '3', '4'], [['y', '3', '6', '9', '12']]) + '<p>Every y is 3 times x: <b>y = 3x</b>. The number in front of x is the <b>slope</b>: up 3 for every 1 across. It is also the unit rate.</p>',
+    { t: 'The rule of a proportional graph', html: L.tbl(['x', '1', '2', '3', '4'], [['y', '3', '6', '9', '12']]) + '<p>Every y is 3 times x: <b>y = 3x</b>.</p><p>The number in front of x is the <b class="kw">slope</b>: up 3 for every 1 across.</p><p>It is also the unit rate.</p>',
       steps: ['Find y when x = 1: that is m.', 'Check another pair: 6 ÷ 2 = 3 ✓.', 'Write y = m × x, usually written y = mx.'],
       trap: 'Writing y = x + 3. That works for (1, 4), not (1, 3). A proportional rule multiplies.',
       tries: [function () { return gens.slope.f('adv', 0); }, function () { return gens.slope.f('adv', 1); }] },
-    { t: 'Bigger m, steeper line', html: '<p>y = 2x goes up 2 for each step across. y = 5x goes up 5. The bigger m, the <b>steeper</b> the line, the faster the rate.</p>',
+    { t: 'Bigger m, steeper line', html: '<p>y = 2x goes up 2 for each step across.</p><p>y = 5x goes up 5.</p><p>The bigger m, the <b>steeper</b> the line, the faster the rate.</p>',
       tries: [function () { return gens.slope.f('adv', 2); }, function () { return gens.slope.f('adv', 3); }] }
   ] };
   var adv = UNIT.advanced, at = adv.lessons.findIndex(function (x) { return x.id === 'u4a6'; });

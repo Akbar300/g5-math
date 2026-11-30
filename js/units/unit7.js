@@ -5,14 +5,14 @@ var L = V2L, f = L.fr, mc = L.mc;
 var lessons = [
  {id:'u7L1', name:'What percent means', icon:'💯', cards:[
   {t:'Per hundred', h:'<div class="big">40 out of 100 = ' + f(40,100) + ' = 0.40 = 40%</div><p>"Percent" literally means "per hundred" (cent = 100, like a century).</p>'},
-  {t:'Benchmarks to know cold', h:'<p>These few percents, fractions and decimals show up everywhere. Know them by heart and you can compare and estimate fast.</p>' + L.tbl(['Percent','Fraction','Decimal'], [['100%','1 whole','1.0'],['50%',f(1,2),'0.5'],['25%',f(1,4),'0.25'],['75%',f(3,4),'0.75'],['10%',f(1,10),'0.1'],['20%',f(1,5),'0.2']]), trap:'5% is 0.05, not 0.5. 50% is 0.5.', tr:mc('Which is equal to 30%?', '0.3', [['0.03', '0.03 is 3%. 30% = 30 hundredths.'], ['3.0', 'That is 300%.'], [f(1,3), f(1,3) + ' ≈ 33%.']], '30% = ' + f(30,100) + ' = 0.30.')}
+  {t:'Benchmarks to know cold', h:'<p>These few percents, fractions and decimals show up everywhere.</p><p>Know them by heart and you can compare and estimate fast.</p>' + L.tbl(['Percent','Fraction','Decimal'], [['100%','1 whole','1.0'],['50%',f(1,2),'0.5'],['25%',f(1,4),'0.25'],['75%',f(3,4),'0.75'],['10%',f(1,10),'0.1'],['20%',f(1,5),'0.2']]), trap:'5% is 0.05, not 0.5. 50% is 0.5.', tr:mc('Which is equal to 30%?', '0.3', [['0.03', '0.03 is 3%. 30% = 30 hundredths.'], ['3.0', 'That is 300%.'], [f(1,3), f(1,3) + ' ≈ 33%.']], '30% = ' + f(30,100) + ' = 0.30.')}
  ]},
  {id:'u7L2', name:'Convert all three', icon:'🔁', cards:[
   {t:'The triangle of names', h:'', steps:['<p><b>Fraction → decimal:</b> rename to tenths or hundredths. ' + f(3,20) + ' = ' + f(15,100) + ' = 0.15</p>', '<p><b>Decimal → percent:</b> how many hundredths? 0.15 = 15%</p>', '<p><b>Percent → fraction:</b> put it over 100 and simplify. 15% = ' + f(15,100) + ' = ' + f(3,20) + '</p>']},
   {t:'Your turn', h:'', tr:{type:'num', q:'Write ' + f(7,25) + ' as a percent. (Type the number only.)', a:28, why:f(7,25) + ' = ' + f(28,100) + ' = 28%.'}}
  ]},
  {id:'u7L3', name:'Compare everything', icon:'⚖️', cards:[
-  {t:'Same form, then compare', h:'<div class="big">0.45 &nbsp; 48% &nbsp; ' + f(2,5) + '</div><p>All as decimals: 0.45, 0.48, 0.40. So ' + f(2,5) + ' &lt; 0.45 &lt; 48%.</p>', tr:{type:'order', q:'Order from <b>least to greatest</b>.', items:['0.6', '55%', f(5,8), f(1,2)], vals:[.6,.55,.625,.5], dir:'asc', why:'0.5, 0.55, 0.6, 0.625.'}}
+  {t:'Same form, then compare', h:'<div class="big">0.45 &nbsp; 48% &nbsp; ' + f(2,5) + '</div><p>All as decimals: 0.45, 0.48, 0.40.</p><p>So ' + f(2,5) + ' &lt; 0.45 &lt; 48%.</p>', tr:{type:'order', q:'Order from <b>least to greatest</b>.', items:['0.6', '55%', f(5,8), f(1,2)], vals:[.6,.55,.625,.5], dir:'asc', why:'0.5, 0.55, 0.6, 0.625.'}}
  ]}
 ];
 var test = [
@@ -66,14 +66,14 @@ var bridge = {
   title:'Go Further: circle graphs', tab:'🚀 Go Further',
   intro:'The Advanced class opens the year with <b>circle graphs</b> (Advanced Unit 1) and comes back to them in Unit 10. A circle graph is just percents of a whole circle, so you are ready to read one and to make one from data.',
   lessons:[{id:'u7B1', name:'Reading circle graphs', icon:'🥧', cards:[
-    {t:'The whole circle is 100%', h:'<svg viewBox="0 0 200 200" width="180" height="180" style="display:block;margin:auto"><circle cx="100" cy="100" r="80" fill="#0d1728" stroke="#1f4a6e" stroke-width="2"/><path d="M100 100 L100 20 A80 80 0 0 1 180 100 Z" fill="#00d9b5"/><path d="M100 100 L180 100 A80 80 0 0 1 100 180 Z" fill="#b6ff3c" opacity=".8"/><path d="M100 100 L100 180 A80 80 0 1 1 100 20 Z" fill="#00f6ff" opacity=".45"/><text x="125" y="70" fill="#03110d" font-weight="800" font-size="15">25%</text><text x="120" y="140" fill="#03110d" font-weight="800" font-size="15">25%</text><text x="45" y="105" fill="#eafffa" font-weight="800" font-size="15">50%</text></svg><p>Each slice is a percent of the total. All the slices add to 100%.</p>'},
-    {t:'From percent to people', h:'<p>40 students. The "Art" slice is 25%. 25% = ' + f(1,4) + ', and ' + f(1,4) + ' of 40 = <b>10 students</b>.</p>', tr:bg.cg.f()}
+    {t:'The whole circle is 100%', h:'<svg viewBox="0 0 200 200" width="180" height="180" style="display:block;margin:auto"><circle cx="100" cy="100" r="80" fill="#0d1728" stroke="#1f4a6e" stroke-width="2"/><path d="M100 100 L100 20 A80 80 0 0 1 180 100 Z" fill="#00d9b5"/><path d="M100 100 L180 100 A80 80 0 0 1 100 180 Z" fill="#b6ff3c" opacity=".8"/><path d="M100 100 L100 180 A80 80 0 1 1 100 20 Z" fill="#00f6ff" opacity=".45"/><text x="125" y="70" fill="#03110d" font-weight="800" font-size="15">25%</text><text x="120" y="140" fill="#03110d" font-weight="800" font-size="15">25%</text><text x="45" y="105" fill="#eafffa" font-weight="800" font-size="15">50%</text></svg><p>Each slice is a percent of the total.</p><p>All the slices add to 100%.</p>'},
+    {t:'From percent to people', h:'<p>40 students.</p><p>The "Art" slice is 25%.</p><p>25% = ' + f(1,4) + ', and ' + f(1,4) + ' of 40 = <b>10 students</b>.</p>', tr:bg.cg.f()}
   ]},{id:'u7B2', name:'Make a circle graph', icon:'🥧', cards:[
     {t:'Counts → percents', h:'<p>20 students chose a club.</p>' + L.tbl(['Club','Count','Fraction','Percent'], [['Soccer','10',f(10,20),'50%'],['Art','5',f(5,20),'25%'],['Chess','3',f(3,20),'15%'],['Swim','2',f(2,20),'10%']]) + '<p>The percents add to <b>100%</b>: the whole circle.</p>',
      steps:['Find the total: 10 + 5 + 3 + 2 = 20.', 'Each group: count ÷ total. 5 out of 20 = ' + f(5,20) + ' = ' + f(25,100) + ' = 25%.', 'Check: 50 + 25 + 15 + 10 = 100.'],
      trap:'Using the counts as percents. 10 students is not 10% when there are 20 students; it is 50%.',
      tries:[function(){ return bg.cgmake.f('adv', 0); }, function(){ return bg.cgmake.f('adv', 1); }]},
-    {t:'Percents → slices', h:'<p>Draw a slice for each percent. 50% is half the circle, 25% is a quarter.</p>', viz:function(){ return (window.V && V.pie) ? V.pie([50, 25, 15, 10], ['Soccer', 'Art', 'Chess', 'Swim']) : ''; },
+    {t:'Percents → slices', h:'<p>Draw a slice for each percent.</p><p>50% is half the circle, 25% is a quarter.</p>', viz:function(){ return (window.V && V.pie) ? V.pie([50, 25, 15, 10], ['Soccer', 'Art', 'Chess', 'Swim']) : ''; },
      key:'Biggest group, biggest slice. All the slices together make 100%.',
      aap:'Use degrees to draw exact slices: a circle is 360°, so 25% is 90° and 10% is 36°.',
      tries:[function(){ return bg.cgmake.f('adv', 3); }, function(){ return bg.cgmake.f('adv', 2); }]}

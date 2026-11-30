@@ -28,16 +28,16 @@ var gens = {
 };
 var lessons = [
  {id:'u10L1', name:'Mean as fair share', icon:'⚖️', cards:[
-  {t:'Even it out', h:'<p>Four friends have 3, 7, 5 and 9 stickers. If they share fairly, everyone gets the same number. That number is the <b>mean</b>.</p>', steps:['<p>Total: 3 + 7 + 5 + 9 = 24.</p>', '<p>Share among 4: 24 ÷ 4 = <b>6</b> each.</p>', '<p>Check: 3 gets 3 more, 9 gives 3 away. Balanced!</p>'], key:'Mean = total ÷ number of values.'},
+  {t:'Even it out', h:'<p>Four friends have 3, 7, 5 and 9 stickers.</p><p>If they share fairly, everyone gets the same number.</p><p>That number is the <b class="kw">mean</b>.</p>', steps:['<p>Total: 3 + 7 + 5 + 9 = 24.</p>', '<p>Share among 4: 24 ÷ 4 = <b>6</b> each.</p>', '<p>Check: 3 gets 3 more, 9 gives 3 away. Balanced!</p>'], key:'Mean = total ÷ number of values.'},
   {t:'Median, mode, range', h:'<p>Each measure answers a different question about a data set: what is in the middle (median), what is most common (mode), and how spread out is it (range)?</p>' + L.tbl(['Measure','How'], [['median','order the values, take the middle (average the 2 middles if even)'],['mode','the value that appears most (could be "no mode")'],['range','greatest − least']]), trap:'Finding the median without putting the numbers in order first.', tr:gens.median.f()}
  ]},
  {id:'u10L2', name:'Line plots & stem-and-leaf', icon:'📈', cards:[
-  {t:'Stem-and-leaf plots', h:L.tbl(['Stem','Leaf'], [['2','1 4 4 8'],['3','0 5'],['4','2']]) + '<p>Key: 2 | 1 = 21. The data: 21, 24, 24, 28, 30, 35, 42.</p>', trap:'"At least 30" includes 30. Count 30, 35 and 42 → 3 values.'},
+  {t:'Stem-and-leaf plots', h:L.tbl(['Stem','Leaf'], [['2','1 4 4 8'],['3','0 5'],['4','2']]) + '<p>Key: 2 | 1 = 21.</p><p>The data: 21, 24, 24, 28, 30, 35, 42.</p>', trap:'"At least 30" includes 30. Count 30, 35 and 42 → 3 values.'},
   {t:'Your turn', h:L.tbl(['Stem','Leaf'], [['1','2 5 5 9'],['2','0 3 3 3'],['3','1']]) + '<p>Key: 1 | 2 = 12</p>', tr:mc('What is the mode of this data?', '23', [['15', '15 appears twice, but 23 appears three times.'], ['3', 'The mode is a data value: stem 2 with leaf 3 = 23.'], ['no mode', 'Look for repeated leaves.']], '23 appears three times (stem 2, leaves 3 3 3).')}
  ]},
  {id:'u10L3', name:'Sample space & probability', icon:'🎲', cards:[
-  {t:'Tree diagrams', h:'<p>Flip a coin and spin a 3-color spinner. Each coin result branches into 3 colors.</p>' + L.tbl(['Coin','Outcomes'], [['Heads','H-red, H-blue, H-green'],['Tails','T-red, T-blue, T-green']]) + '<div class="big">2 × 3 = 6 outcomes</div>', key:'Fundamental Counting Principle: multiply the choices for each step.'},
-  {t:'Probability is a fraction', h:'<p>P(event) = favorable outcomes ÷ total outcomes. It goes from 0 (impossible) to 1 (certain).</p>', trap:'Adding instead of multiplying when counting combinations.', tr:gens.count.f('std')}
+  {t:'Tree diagrams', h:'<p>Flip a coin and spin a 3-color spinner.</p><p>Each coin result branches into 3 colors.</p>' + L.tbl(['Coin','Outcomes'], [['Heads','H-red, H-blue, H-green'],['Tails','T-red, T-blue, T-green']]) + '<div class="big">2 × 3 = 6 outcomes</div>', key:'Fundamental Counting Principle: multiply the choices for each step.'},
+  {t:'Probability is a fraction', h:'<p><b class="kw">Probability</b>: P(event) = favorable outcomes ÷ total outcomes.</p><p>It goes from 0 (impossible) to 1 (certain).</p>', trap:'Adding instead of multiplying when counting combinations.', tr:gens.count.f('std')}
  ]}
 ];
 var test = [
@@ -134,24 +134,24 @@ var bridge = {
   title:'Go Further: outliers & the balance point', tab:'🚀 Go Further',
   intro:'Advanced Units 1 and 10 go deeper on the mean: it is the <b>balance point</b> of a line plot, and <b>outliers</b> can pull it far away. You will also find a new mean when a value is added or removed, and read <b>histograms</b> (a grade-6 preview).',
   lessons:[{id:'u10B1', name:'Balance & outliers', icon:'🎯', cards:[
-    {t:'The mean balances the data', h:'<p>Put the data on a line plot like weights on a seesaw. The mean is where it balances.</p><p>2, 4, 6, 8, 10 → balance point 6.</p>'},
-    {t:'Outliers', h:'<p>An <b>outlier</b> is far from the rest: 31, 33, 30, 34, <b>80</b>.</p>' + L.tbl(['','With 80','Without 80'], [['mean','41.6','32'],['median','33','32']]) + '<p>The mean jumped almost 10; the median moved 1.</p>', tr:bg.outl.f()}
+    {t:'The mean balances the data', h:'<p>Put the data on a line plot like weights on a seesaw.</p><p>The <b class="kw">mean</b> is where it balances.</p><p>2, 4, 6, 8, 10 → balance point 6.</p>'},
+    {t:'Outliers', h:'<p>An <b class="kw">outlier</b> is far from the rest: 31, 33, 30, 34, <b>80</b>.</p>' + L.tbl(['','With 80','Without 80'], [['mean','41.6','32'],['median','33','32']]) + '<p>The mean jumped almost 10; the median moved 1.</p>', tr:bg.outl.f()}
   ]},{id:'u10B2', name:'When the data changes', icon:'🔄', cards:[
-    {t:'Add a value: find the new mean', h:'<p>Scores 6, 8, 10 have a mean of 8. A new score, 12, comes in.</p>' + L.tbl(['','Before','After'], [['values','3','4'],['total','8 × 3 = 24','24 + 12 = 36'],['mean','8','36 ÷ 4 = <b>9</b>']]),
+    {t:'Add a value: find the new mean', h:'<p>Scores 6, 8, 10 have a mean of 8.</p><p>A new score, 12, comes in.</p>' + L.tbl(['','Before','After'], [['values','3','4'],['total','8 × 3 = 24','24 + 12 = 36'],['mean','8','36 ÷ 4 = <b>9</b>']]),
      key:'Total = mean × how many. Change the total, change the count, then divide again.',
      trap:'Averaging the old mean with the new value: (8 + 12) ÷ 2 = 10. That treats 3 old scores like 1.',
      tr:function(){ return bg.mchg.f('adv', 0); }},
-    {t:'Remove a value', h:'<p>Five quiz scores have a mean of 80, so the total is 400. Drop the lowest score, 60.</p><div class="big">(400 − 60) ÷ 4 = 85</div><p>Removing a value <b>below</b> the mean pulls the mean <b>up</b>.</p>',
+    {t:'Remove a value', h:'<p>Five quiz scores have a mean of 80, so the total is 400.</p><p>Drop the lowest score, 60.</p><div class="big">(400 − 60) ÷ 4 = 85</div><p>Removing a value <b>below</b> the mean pulls the mean <b>up</b>.</p>',
      tries:[function(){ return bg.mchg.f('adv', 1); }, function(){ return bg.mchg.f('adv', 4); }]},
     {t:'Who moves the most?', h:L.tbl(['Change','Mean','Median','Range'], [['add a value equal to the mean','same','may shift a little','same or wider'],['add a value above the mean','up','up a little or same','may widen'],['add an outlier','pulled a lot','barely moves','jumps']]),
      aap:'Target mean: scores 85, 92 and 88 total 265. For a mean of 90 on 4 quizzes you need 360 in all, so the next score must be 360 − 265 = 95.',
      tries:[function(){ return bg.mchg.f('adv', 3); }, function(){ return bg.mchg.f('adv', 2); }]}
   ]},{id:'u10B3', name:'Histograms', icon:'📊', cards:[
-    {t:'Bars for intervals', h:'<p>A grade-6 preview. A <b>histogram</b> groups the data into <b>equal intervals</b>, then draws one bar per interval. The height of the bar tells <b>how many</b> values fall in it.</p><p>Minutes reading: 3, 8, 12, 14, 15, 17, 21, 26, 33</p>' + L.tbl(['Interval','Values','How many'], [['0–9','3, 8','2'],['10–19','12, 14, 15, 17','4'],['20–29','21, 26','2'],['30–39','33','1']]) + '<div class="g5vis">' + histSvg(['0–9','10–19','20–29','30–39'], [2,4,2,1], 'Minutes spent reading') + '</div>',
+    {t:'Bars for intervals', h:'<p>A grade-6 preview.</p><p>A <b class="kw">histogram</b> groups the data into <b>equal intervals</b>, then draws one bar per interval.</p><p>The height of the bar tells <b>how many</b> values fall in it.</p><p>Minutes reading: 3, 8, 12, 14, 15, 17, 21, 26, 33</p>' + L.tbl(['Interval','Values','How many'], [['0–9','3, 8','2'],['10–19','12, 14, 15, 17','4'],['20–29','21, 26','2'],['30–39','33','1']]) + '<div class="g5vis">' + histSvg(['0–9','10–19','20–29','30–39'], [2,4,2,1], 'Minutes spent reading') + '</div>',
      key:'Equal intervals, bars touch, no gaps between them. Each value counts in exactly one bar.',
      trap:'Is 20 in the 10–19 bar or the 20–29 bar? Read the labels: 20 starts the 20–29 interval.',
      tr:function(){ return bg.hist.f('adv', 4); }},
-    {t:'Read a histogram', h:'<p>Read the top of a bar across to the scale. "At least 20" means the 20–29 bar <b>and every bar after it</b>.</p>',
+    {t:'Read a histogram', h:'<p>Read the top of a bar across to the scale.</p><p>"At least 20" means the 20–29 bar <b>and every bar after it</b>.</p>',
      tries:[function(){ return bg.hist.f('adv', 0); }, function(){ return bg.hist.f('adv', 2); }]},
     {t:'Histogram or bar graph?', h:L.tbl(['','Bar graph','Histogram'], [['under each bar','a category (pizza, tacos)','an interval of numbers (10–19)'],['gaps between bars','yes','no, bars touch'],['shows exact values?','the category','no, only how many in each interval']]),
      aap:'Same data, different intervals, different picture. With intervals of 5 instead of 10, the 10–19 bar splits into 10–14 (2 values) and 15–19 (2 values). Wider intervals hide detail; very narrow ones look bumpy.',
