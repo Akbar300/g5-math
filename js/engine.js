@@ -734,6 +734,8 @@ function paperDivide(dividend, divisor) {
     formatFractionsIn(q);
     if (item.why) formatFractionsIn(why);
     host.appendChild(box);
+    /* Scratch pad on every top-level card (js/scratchpad.js). Sub-parts share their parent's pad. */
+    if (w.Scratch && !opts.noScratch) w.Scratch.attach(box, q, { item: item, auto: !opts.exam });
 
     let done = false, tries = 0, lastOk = false;
     /* After a miss, offer a short motion explainer when one fits this question (js/explain.js). */
@@ -1133,6 +1135,7 @@ function paperDivide(dividend, divisor) {
         sub.className = 'q-part';
         subs.push(renderItem(sub, p, {
           label: 'Part ' + String.fromCharCode(65 + i),
+          noScratch: true,
           noScroll: opts.noScroll,
           exam: opts.exam,
           onDone: (ok, t, correct) => { left--; if (!ok) missed++; if (correct === false) wrongEnd++; if (left === 0) finish(missed === 0 && tries === 0, wrongEnd === 0); }
@@ -1774,7 +1777,7 @@ function paperDivide(dividend, divisor) {
         host.innerHTML = '';
         const cap = document.createElement('div'); cap.className = 'lede'; cap.textContent = `Question ${qi + 1}${n ? ' of ' + n : ''} · ${s.name}`;
         host.appendChild(cap);
-        const holder = document.createElement('div'); host.appendChild(holder);
+        const holder = document.createElement('div'); holder.className = 'q-holder'; host.appendChild(holder);
         renderItem(holder, it, {
           sticky: true,
           nextLabel: n && qi + 1 >= n ? 'Finish round' : 'Next',

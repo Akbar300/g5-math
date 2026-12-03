@@ -2225,3 +2225,25 @@ html[data-theme="dark"] .zp-n{background:#45201a;border-color:#ff8a70;color:#ffd
 #print-root .c-coral,#print-measure .c-coral{--ic:#d23c1b}#print-root .c-gold,#print-measure .c-gold{--ic:#8a5a00}
 #print-root .c-teal,#print-measure .c-teal{--ic:#0a8574}#print-root .c-rose,#print-measure .c-rose{--ic:#c9356b}
 #print-root .c-lime,#print-measure .c-lime{--ic:#3d7f0c}
+
+/* ---------- Scratch pad (js/scratchpad.js, Dec 2 2026) ---------- */
+.q-meta .sp-toggle{margin-left:auto}
+.sp-toggle{border:2px solid var(--line);background:var(--btn-face);color:var(--ink);border-radius:999px;padding:4px 12px;font:800 14px var(--font);min-height:36px;cursor:pointer}
+.sp-toggle.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.sp-wrap{display:flex;flex-direction:column;gap:6px;align-self:stretch;width:100%;box-sizing:border-box;flex:1 1 auto;min-height:0}
+.sp-wrap[hidden]{display:none}
+.sp-tools{display:flex;gap:6px;flex-wrap:wrap}
+.sp-b{border:2px solid var(--line);background:var(--btn-face);color:var(--ink);border-radius:12px;padding:6px 8px;font:800 14px var(--font);min-height:44px;cursor:pointer;flex:1 1 auto;white-space:nowrap}
+.sp-b[data-a=size]{flex:0 0 44px;padding:6px 0}
+@media (max-width:430px){.sp-tools{gap:4px}.sp-b{padding:4px 5px;font-size:13px}}
+.sp-b.on{background:var(--teal);border-color:var(--teal);color:#072821}
+.sp-area{position:relative;width:100%;flex:1 1 auto;box-sizing:border-box;border:2px dashed var(--line);border-radius:14px;overflow:hidden;touch-action:none;
+  background-color:var(--paper-cell);
+  background-image:linear-gradient(rgba(47,128,237,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(47,128,237,.13) 1px,transparent 1px);
+  background-size:26px 26px}
+html[data-theme="dark"] .sp-area{background-color:#151c29;background-image:linear-gradient(rgba(160,180,215,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(160,180,215,.16) 1px,transparent 1px)}
+.sp-canvas{position:absolute;left:0;top:0;display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.sp-hint{position:absolute;left:12px;top:10px;font-size:14px;font-weight:700;color:var(--muted);pointer-events:none}
+.sp-hint[hidden]{display:none}
+@media print{.sp-toggle,.sp-wrap{display:none!important}}
+.q-holder{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}

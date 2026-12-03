@@ -40,6 +40,8 @@ All 11 class units and both paper arenas are live. This is a static site: open `
   - **Geometry Lab Watch it:** ends with **🎯 Try it** (closes and puts the cursor in the answer box) plus Watch again, and gives +5 XP the first time each shape is finished per day (`g5lab_u9:watchxp`). Unit 9 Learn cards keep their your-turn quiz.
   - **The player** (`js/explain.js`) gained opt-in options (`speech`, `big`, `tryIt`, `onFinish`). Units 4 and 5 don't use them and are unchanged.
 
+- **Scratch pad (Dec 2 2026, `js/scratchpad.js`):** a finger, stylus or mouse drawing pad (grid, Pen, Erase, Undo, Clear, ↕️ height) on every question card. It opens by itself on work-it-out questions (word problems, 3 or more numbers, multi-digit × ÷, decimal + − with regrouping) and fills the card's empty space under the answer. Rounding, place value, compare and estimate questions show the button only. Test Lab never auto-opens it. Nothing is logged. Keep this file the same in g5-math and the kids-sync hub copy.
+
 ## Units
 
 1. Data Detectives (5.PS.1, 5.PS.2)
