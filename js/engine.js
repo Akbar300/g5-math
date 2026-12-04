@@ -1561,8 +1561,18 @@ function paperDivide(dividend, divisor) {
     shell.querySelector('#bC').onclick = () => shell.querySelector('#break').classList.remove('show');
     shell.querySelector('#printBtn').onclick = () => buildPrint(UNIT, M.lvl);
 
+    /* Hook for js/mathmap.js (Next up bar, skill dots): read state, switch tabs, open Practice on one skill. */
+    w.G5Lab = {
+      unit: UNIT, state: () => M, show: (t) => show(t),
+      practice: (id, lvl) => {
+        if (lvl && lvl !== M.lvl) { M.lvl = lvl; save(); shell.querySelectorAll('.lvl-toggle button').forEach((x) => x.classList.toggle('on', x.dataset.l === lvl)); }
+        show('practice');
+        setTimeout(() => { const sb = shell.querySelector('#skillSeg button[data-sid="' + id + '"]'); if (sb) sb.click(); }, 0);
+      }
+    };
     function show(tab) {
       M.tab = tab; save();
+      try { w.dispatchEvent(new CustomEvent('g5lab:show', { detail: { tab } })); } catch (e) {}
       shell.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
       stage.innerHTML = '';
       if (tab === 'learn') showLearn();
@@ -1670,7 +1680,7 @@ function paperDivide(dividend, divisor) {
         skillSeg.appendChild(revBtn);
       }
       skills.forEach((s) => {
-        const b = document.createElement('button'); b.textContent = s.name;
+        const b = document.createElement('button'); b.textContent = s.name; b.dataset.sid = s.id;
         b.onclick = () => { skill = s.id; [...skillSeg.children].forEach((x) => x.classList.remove('on')); b.classList.add('on'); startFresh(); };
         skillSeg.appendChild(b);
       });

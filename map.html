@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Map · Grade 5 Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=IBM+Plex+Mono:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+  <style>
+    .mm-page{max-width:1000px;margin:0 auto;padding:14px 14px 60px}
+    .mm-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+    .mm-head h1{font-family:var(--display);margin:0;font-size:28px;flex:1}
+    .mm-back{font-weight:800;text-decoration:none;color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:8px 12px}
+    .mm-intro{opacity:.85;margin:4px 0 12px;line-height:1.45}
+  </style>
+</head>
+<body>
+  <div class="mm-page">
+    <div class="mm-head">
+      <a class="mm-back" href="index.html">← Units</a>
+      <h1>Math Map</h1>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle></button>
+    </div>
+    <p class="mm-intro">Every unit at a glance: lessons done, skills starred and skills mastered. Each dot is one practice skill. Tap a unit to jump to its next step.</p>
+    <div id="mmMap"></div>
+  </div>
+  <script src="js/catalog.js"></script>
+  <script src="https://ballirim.vercel.app/sync.js"></script>
+  <script>try { if (window.KidsSync) KidsSync.init({ app: 'g5-math-hub', api: 'https://ballirim.vercel.app', kid: 'k2' }); } catch (e) {}</script>
+  <script src="js/unitmeta.js"></script>
+  <script src="js/mathmap.js"></script>
+</body>
+</html>

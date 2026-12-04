@@ -2247,3 +2247,14 @@ html[data-theme="dark"] .sp-area{background-color:#151c29;background-image:linea
 .sp-hint[hidden]{display:none}
 @media print{.sp-toggle,.sp-wrap{display:none!important}}
 .q-holder{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+
+/* Narrow phones (Dec 4 2026): a table wider than its card scrolls sideways inside the card
+   instead of pushing the page wider. Print layouts are untouched. */
+@media screen and (max-width:480px){
+  .stage table:not(.eq-tbl){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+/* 360 px phones: the XP pill poked 3 px past the edge and let the whole page scroll sideways. */
+@media screen and (max-width:380px){
+  .ux .bar-tools{gap:5px}
+  .ux .xp{padding:6px 9px}
+}
