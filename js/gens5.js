@@ -425,6 +425,103 @@ S('ce3_divctx',{std:'5.CE.3',cat:'CE',unit:[5],name:'Decimal division in context
   const piece=pick([0.2,0.25,0.4,0.5,0.3,0.6,0.75]);const cnt=ri(4,H?18:9);const L=rnd(piece*cnt);if(String(L).split('.')[1]?.length>2)return null;
   return num(`A ribbon is ${fx(L)} meters long. It is cut into pieces that are each ${fx(piece)} meter long. How many pieces are there?`,cnt,{why:`${fx(L)} ÷ ${fx(piece)} = ${cnt}.`});
 });
+/* ---- CE.3 more (Dec 2026 Unit 5 audit): add/subtract through thousandths, divide by tenths, estimate to check,
+   multistep practical problems, decimal reasoning; enrichment puzzles. Values are built in whole thousandths so no
+   floating-point slips reach a question. */
+const th=(K)=>fx(K/1000);                                   // thousandths integer -> "4.705"
+const plc=(s)=>((String(s).split('.')[1]||'').length);
+const decK=(p,lo,hi)=>{for(let g=0;g<40;g++){const v=ri(lo,hi);if(p===0||v%10!==0)return v;}return ri(lo,hi)*10+1;};
+function misalign(a,b,op){ /* stacking the last digits instead of the points */
+  const p=Math.max(plc(a),plc(b));const A=+String(a).replace('.',''),B=+String(b).replace('.','');const v=op==='+'?A+B:A-B;return v>0?v/10**p:null;}
+S('ce3_addsub3',{std:'5.CE.3',cat:'CE',unit:[5],name:'Add & subtract to thousandths',nocalc:1},H=>{
+  const k=H?ri(0,4):ri(0,3);
+  if(k===0){const pa=ri(1,2),pb=pa===1?ri(2,3):pick([1,3]);const A=decK(pa,11,pa===1?399:2999),B=decK(pb,pb===3?1001:11,pb===3?9999:999);
+    const a=fx(A/10**pa),b=fx(B/10**pb),s=rnd(A/10**pa+B/10**pb);const w=misalign(a,b,'+');
+    if(r()<.45&&w!=null)return mc(`${a} + ${b} =`,ch(fx(s),s),[ch(fx(w),w),ch(fx(s*10),s*10),ch(fx(rnd(s+1)),s+1),ch(fx(rnd(s-.1)),s-.1)],{sort:'v',why:`Line up the decimal points: ${(+a).toFixed(3)} + ${(+b).toFixed(3)} = ${s.toFixed(3)} = ${fx(s)}. Stacking the last digits gives ${fx(w)}.`});
+    return num(`${a} + ${b} =`,fx(s),{why:`Line up the points and fill empty places with zeros: ${(+a).toFixed(3)} + ${(+b).toFixed(3)} = ${fx(s)}.`});}
+  if(k===1){const W=ri(3,25),B=decK(3,1001,W*1000-1);const b=th(B),s=rnd(W-B/1000);
+    if(r()<.4)return mc(`${W} − ${b} =`,ch(fx(s),s),[ch(fx(rnd(W-Math.floor(B/1000))+'.'+String(B%1000).padStart(3,'0')),W-Math.floor(B/1000)+(B%1000)/1000),ch(fx(rnd(s+1)),s+1),ch(fx(rnd(s+.01)),s+.01),ch(fx(rnd(W-B/100)),W-B/100)].filter(x=>x.v>0),{sort:'v',why:`Write ${W} as ${W}.000, then regroup: ${W}.000 − ${b} = ${fx(s)}.`});
+    return num(`${W} − ${b} =`,fx(s),{why:`${W} = ${W}.000. ${W}.000 − ${b} = ${fx(s)}.`});}
+  if(k===2){const A=decK(1,101,999),B=decK(3,1001,A*100-1);const a=fx(A/10),b=th(B),s=rnd(A/10-B/1000);if(s<=0)return null;
+    return num(`${a} − ${b} =`,fx(s),{why:`Annex zeros so both have thousandths: ${(A/10).toFixed(3)} − ${b} = ${fx(s)}.`});}
+  if(k===3){const n=nm(),A=decK(3,1001,4999),B=decK(2,101,999);const a=th(A),b=fx(B/100),s=rnd(A/1000+B/100);
+    const it=pick([['kilograms of apples','kilograms of pears','kg'],['liters of juice','liters of water','L'],['meters of blue ribbon','meters of red ribbon','m']]);
+    return num(`${n} has ${a} ${it[0]} and ${b} ${it[1]}. How many ${it[0].split(' of ')[0]} in all?`,fx(s),{post:' '+it[2],why:`${a} + ${(B/100).toFixed(3)} = ${fx(s)}.`});}
+  /* H: missing number */
+  const T=decK(1,51,199),B=decK(3,1001,T*100-1);const t=fx(T/10),b=th(B),s=rnd(T/10-B/1000);
+  return r()<.5?num(`? + ${b} = ${t}. What number is missing?`,fx(s),{why:`Subtract: ${(T/10).toFixed(3)} − ${b} = ${fx(s)}. Check: ${fx(s)} + ${b} = ${t}.`})
+    :num(`${t} − ? = ${fx(s)}. What number is missing?`,b,{why:`${t} − ${fx(s)} = ${b}.`});
+});
+S('ce3_divtenths',{std:'5.CE.3',cat:'CE',unit:[5],name:'Divide by tenths',nocalc:1},H=>{
+  const d10=H&&r()<.35?pick([12,15,25,32]):ri(2,9);const d=d10/10;
+  const q10=H&&r()<.5?decK(1,11,99):ri(2,H?60:30)*10;const q=q10/10;const D=rnd(q10*d10/100);
+  const Ds=fx(D);if(plc(Ds)>2||Ds.replace('.','').replace(/^0+/,'').length>4)return null;
+  const why=`Multiply both by 10 so the divisor is whole: ${fx(D*10)} ÷ ${d10} = ${fx(q)}. Check: ${fx(q)} × ${fx(d)} = ${Ds}.`;
+  const k=ri(0,2);
+  if(k===0)return mc(`${Ds} ÷ ${fx(d)} =`,ch(fx(q),q),[ch(fx(rnd(q/10)),q/10),ch(fx(rnd(q*10)),q*10),ch(fx(rnd(D*d)),D*d),ch(fx(rnd(q+1)),q+1)],{sort:'v',why});
+  if(k===1)return num(`${Ds} ÷ ${fx(d)} =`,fx(q),{why});
+  const it=pick([['A board is','meters long','meter','pieces'],['A jug holds','liters of water','liter','cups'],['A rope is','meters long','meter','pieces']]);
+  if(q!==Math.floor(q))return num(`${Ds} ÷ ${fx(d)} =`,fx(q),{why});
+  return num(`${it[0]} ${Ds} ${it[1]}. Each of the ${it[3]} is ${fx(d)} ${it[2]}. How many ${it[3]} are there?`,fx(q),{why:`How many ${fx(d)}s fit in ${Ds}? ${why}`});
+});
+S('ce3_estcheck',{std:'5.CE.3',cat:'CE',unit:[5],name:'Estimate to check'},H=>{
+  const k=ri(0,H?3:2);
+  if(k===0){/* which answer is reasonable (product) */
+    const A=decK(1,21,99),B=decK(1,21,89);const a=A/10,b=B/10,P=A*B,v=P/100;const e=Math.round(a)*Math.round(b);
+    return mc(`Use an estimate. Which is the product <b>${fx(a)} × ${fx(b)}</b>?`,ch(fx(v),v),[ch(fx(P/1000),P/1000),ch(fx(P/10),P/10),ch(String(P),P)],{sort:'v',why:`Estimate: ${Math.round(a)} × ${Math.round(b)} = ${e}. Only ${fx(v)} is close to ${e}.`});}
+  if(k===1){/* quotient, whole divisor */
+    const d=ri(3,9),Q=decK(2,101,999);const q=Q/100,D=rnd(q*d);if(plc(fx(D))>2)return null;const e=Math.round(D/d);
+    return mc(`Use an estimate. Which is the quotient <b>${fx(D)} ÷ ${d}</b>?`,ch(fx(q),q),[ch(fx(q/10),q/10),ch(fx(q*10),q*10),ch(fx(q*100),q*100)],{sort:'v',why:`${fx(D)} is about ${Math.round(D)}, and ${Math.round(D)} ÷ ${d} is about ${e}. So the quotient is ${fx(q)}.`});}
+  if(k===2){/* a student's claim */
+    const n=nm(),A=decK(2,201,999),B=decK(1,21,89);const a=A/100,b=B/10,v=rnd(a*b),bad=rnd(v*10);const e=Math.round(a)*Math.round(b);
+    return mc(`${n} says <b>${fx(a)} × ${fx(b)} = ${fx(bad)}</b>. Is that reasonable?`,{h:`No. It should be about ${e}, so ${fx(v)}.`},[{h:`Yes. It is close to ${Math.round(a)} × ${Math.round(b)}.`},{h:`No. It should be about ${e*100}.`},{h:`Yes. The digits are right.`}],{why:`Round: ${Math.round(a)} × ${Math.round(b)} = ${e}. ${fx(bad)} is about 10 times too big; the point belongs one place left: ${fx(v)}.`});}
+  /* H: select all with an estimate */
+  const base=decK(1,31,79)/10;const facs=sample([0.4,0.9,1.1,2.5,0.25,1.8,3.2,0.6],5);const lim=Math.round(base);
+  const right=facs.filter(f=>base*f>lim).map(f=>`${fx(base)} × ${fx(f)}`),wrong=facs.filter(f=>base*f<=lim).map(f=>`${fx(base)} × ${fx(f)}`);
+  if(!right.length||!wrong.length)return null;
+  return ms(`Without multiplying exactly, select <b>all</b> products greater than <b>${lim}</b>.`,right,wrong,{why:`${fx(base)} is about ${lim}. Multiplying by a number greater than 1 makes it bigger; by a number less than 1 makes it smaller. ${right.join(', ')} are greater than ${lim}.`});
+});
+S('ce3_steps',{std:'5.CE.3',cat:'CE',unit:[5],name:'Multistep decimal problems'},H=>{
+  const n=nm(),k=ri(0,H?5:3);
+  if(k===0){const m=pick([10,20]),c=ri(3,6),p=decK(2,105,295)/100;const left=rnd(m-c*p);if(left<=0||Math.round(left*100)%2)return null;const each=rnd(left/2);
+    return num(`${n} has $${m}. ${n} buys ${c} juices for ${money(p)} each, then shares the money left equally with a friend. How much does each of them get?`,money(each),{acc:[fx(each),each.toFixed(2)],why:`${c} × ${money(p)} = ${money(c*p)}. $${m}.00 − ${money(c*p)} = ${money(left)}. ${money(left)} ÷ 2 = ${money(each)}.`});}
+  if(k===1){const d=ri(4,6),a=decK(1,15,45)/10,b=decK(2,201,499)/100;const s=rnd(d*a+b);
+    return num(`${n} rides a bike ${fx(a)} km each day for ${d} days, then ${fx(b)} km on Saturday. How far does ${n} ride in all?`,fx(s),{post:' km',why:`${d} × ${fx(a)} = ${fx(d*a)}. ${fx(d*a)} + ${fx(b)} = ${fx(s)} km.`});}
+  if(k===2){const L=ri(5,9),c=ri(2,4),pc=decK(2,105,175)/100;const left=rnd(L-c*pc);if(left<=0)return null;
+    return num(`A ribbon is ${L} meters long. ${n} cuts ${c} pieces that are each ${fx(pc)} meters long. How much ribbon is left?`,fx(left),{post:' m',why:`${c} × ${fx(pc)} = ${fx(c*pc)}. ${L}.00 − ${fx(c*pc)} = ${fx(left)} m.`});}
+  if(k===3){const ua=decK(2,105,195)/100,ub=rnd(ua+pick([5,10,15,20])/100);const na=pick([4,5,6]),nb=pick([3,4]);const A=rnd(na*ua),B=rnd(nb*ub);
+    return num(`A pack of ${na} pens costs ${money(A)}. A pack of ${nb} pens costs ${money(B)}. How much less does one pen cost in the cheaper pack?`,money(rnd(ub-ua)),{acc:[fx(rnd(ub-ua)),rnd(ub-ua).toFixed(2)],why:`${money(A)} ÷ ${na} = ${money(ua)} each. ${money(B)} ÷ ${nb} = ${money(ub)} each. ${money(ub)} − ${money(ua)} = ${money(rnd(ub-ua))}.`});}
+  if(k===4){const lb=pick([1.5,2.5,0.5,3.5]),pp=decK(2,120,480)/100;const cost=rnd(lb*pp);if(plc(fx(cost))>2)return null;const pay=cost<10?10:20;
+    return num(`Grapes cost ${money(pp)} per pound. ${n} buys ${fx(lb)} pounds and pays with a $${pay} bill. How much change?`,money(rnd(pay-cost)),{acc:[fx(rnd(pay-cost)),rnd(pay-cost).toFixed(2)],why:`${fx(lb)} × ${money(pp)} = ${money(cost)}. $${pay}.00 − ${money(cost)} = ${money(rnd(pay-cost))}.`});}
+  const g=ri(3,5),t=decK(1,21,59)/10,tot=rnd(g*t+0.75);
+  return num(`A recipe uses ${fx(t)} cups of flour for each batch. ${n} makes ${g} batches and spills 0.75 cup. How much flour did ${n} use in all, counting the spill?`,fx(tot),{post:' cups',why:`${g} × ${fx(t)} = ${fx(g*t)}. ${fx(g*t)} + 0.75 = ${fx(tot)} cups.`});
+});
+S('ce3_reason',{std:'5.CE.3',cat:'CE',unit:[5],name:'Decimal reasoning',nocalc:1},H=>{
+  const k=ri(0,H?4:3);
+  if(k===0){const a=decK(1,21,99)/10,f=pick([0.8,0.5,0.9,1.2,1.5,0.3]);const less=f<1;
+    return mc(`Without multiplying, compare <b>${fx(a)} × ${fx(f)}</b> and <b>${fx(a)}</b>.`,{h:`${fx(a)} × ${fx(f)} ${less?'&lt;':'&gt;'} ${fx(a)}`},[{h:`${fx(a)} × ${fx(f)} ${less?'&gt;':'&lt;'} ${fx(a)}`},{h:`${fx(a)} × ${fx(f)} = ${fx(a)}`}],{n:3,sort:'keep',why:`${fx(f)} is ${less?'less':'more'} than 1, so the product is ${less?'smaller':'bigger'} than ${fx(a)}.`});}
+  if(k===1){const a=ri(12,89),b=ri(12,49);if(a%10===0||b%10===0)return null;const P=a*b;const pa=pick([1,2]),pb=pick([1,1,2]);const v=P/10**(pa+pb);
+    return num(`${a} × ${b} = ${P}. Use this to find <b>${fx(a/10**pa)} × ${fx(b/10**pb)}</b>.`,fx(v),{why:`Same digits, ${pa+pb} decimal places in all: ${fx(v)}.`});}
+  if(k===2){const d=pick([0.2,0.3,0.4,0.5,0.6,0.8]),q=ri(3,12);const p=rnd(d*q);
+    return num(`? × ${fx(d)} = ${fx(p)}. What number is missing?`,q,{why:`${fx(p)} ÷ ${fx(d)} = ${fx(p*10)} ÷ ${fx(d*10)} = ${q}.`});}
+  if(k===3){const n=nm(),d=pick([0.4,0.6,0.3,0.8]),q=ri(3,9);const D=rnd(d*q);
+    return mc(`${n} says <b>${fx(D)} ÷ ${fx(d)} = ${fx(q/10)}</b>. What went wrong?`,{h:`${n} moved the point in only one number. Move it in both: ${fx(D*10)} ÷ ${fx(d*10)} = ${q}.`},[{h:'Nothing. The answer is right.'},{h:`${n} should have subtracted: ${fx(rnd(D-d))}.`},{h:`The answer should be ${fx(rnd(q/100))}.`}],{why:`Dividing by a number less than 1 gives an answer bigger than ${fx(D)}: ${q}.`});}
+  const base=decK(1,21,89)/10;const opts=[[`${fx(base)} × 0.5`,base*.5],[`${fx(base)} ÷ 0.5`,base/.5],[`${fx(base)} × 1.5`,base*1.5],[`${fx(base)} ÷ 2`,base/2],[`${fx(base)} × 0.9`,base*.9],[`${fx(base)} ÷ 0.1`,base/.1]];
+  return ms(`Select <b>all</b> expressions with a value <b>less than ${fx(base)}</b>.`,opts.filter(o=>o[1]<base).map(o=>o[0]),opts.filter(o=>o[1]>base).map(o=>o[0]),{why:'Multiplying by a number less than 1, or dividing by a number greater than 1, makes a smaller value. Dividing by a number less than 1 makes it bigger.'});
+});
+S('ce3_puzzle',{std:'5.CE.3',cat:'CE',unit:[5],name:'Decimal puzzles (enrichment)',enrich:1,nocalc:1},H=>{
+  const k=ri(0,3);
+  if(k===0){const ds=sample([2,3,4,5,6,7,8,9],4).sort((a,b)=>b-a);/* greatest a.b × c.d: big digits in the ones places, then cross */
+    const perms=[];const P=(arr,acc)=>{if(!arr.length){perms.push(acc);return;}arr.forEach((x,i)=>P(arr.filter((_,j)=>j!==i),acc.concat(x)));};P(ds,[]);
+    let best=null;perms.forEach(p=>{const v=rnd((p[0]+p[1]/10)*(p[2]+p[3]/10));if(!best||v>best.v)best={v,p};});
+    return num(`Use each digit <b>${ds.join(', ')}</b> once: <b>□.□ × □.□</b>. What is the <b>greatest</b> product you can make?`,fx(best.v),{why:`Put the biggest digits in the ones places: ${best.p[0]}.${best.p[1]} × ${best.p[2]}.${best.p[3]} = ${fx(best.v)}.`});}
+  if(k===1){const x=decK(1,11,99)/10;const res=rnd(x*10);
+    return num(`A number is multiplied by 0.1, then divided by 0.01. The result is <b>${fx(res)}</b>. What was the number?`,fx(x),{why:`× 0.1 makes it 10 times smaller; ÷ 0.01 makes it 100 times bigger. Together: 10 times bigger. ${fx(res)} ÷ 10 = ${fx(x)}.`});}
+  if(k===2){const s=pick([0.2,0.3,0.4]),m=pick([2,3]);const a=[s,s*m,s*m*m,s*m*m*m].map(rnd);
+    return num(`What comes next? <b>${a.map(fx).join(', ')}, …</b>`,fx(rnd(a[3]*m)),{why:`Each number is ${m} times the one before: ${fx(a[3])} × ${m} = ${fx(rnd(a[3]*m))}.`});}
+  const p=ri(2,8),q=ri(2,8);if(p===q)return null;const sum=rnd((p+q)/10),pr=rnd(p*q/100);
+  return mc(`Two decimals in tenths have a sum of <b>${fx(sum)}</b> and a product of <b>${fx(pr)}</b>. What are they?`,{h:`${fx(p/10)} and ${fx(q/10)}`},[{h:`${fx(sum/2)} and ${fx(sum/2)}`},{h:`${fx(p)} and ${fx(q/100)}`},{h:`${fx(rnd((p+1)/10))} and ${fx(rnd((q-1)/10))}`}],{why:`${fx(p/10)} + ${fx(q/10)} = ${fx(sum)} and ${fx(p/10)} × ${fx(q/10)} = ${fx(pr)}.`});
+});
 /* ---- CE.4 order of operations ---- */
 function ooEval(nums,ops,pl,pr,mode){ // mode: 'std' | 'l2r' (ignore precedence, keep parens) | 'flat' (ignore parens & precedence)
   let T=[];nums.forEach((n,i)=>{if(i===pl&&mode!=='flat')T.push('(');T.push(n);if(i===pr&&mode!=='flat')T.push(')');if(i<ops.length)T.push(ops[i]);});

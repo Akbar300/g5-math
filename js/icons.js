@@ -185,7 +185,7 @@ window.G5I = (function () {
     u3B1: 'bigcalc', u3B2: 'square', u3B3: 'exponent',
     u4c1: 'tenths', u4c2: 'hundred', u4c3: 'eighthsthirds', u4c4: 'samename', u4c5: 'ratio', u4c6: 'percent',
     u4a1: 'ratio', u4a2: 'ratiotable', u4a5: 'betterbuy', u4a6: 'rategraph', u4a7: 'slope', u4a3: 'percent', u4a4: 'percentof',
-    u5L0: 'round', u5L1: 'lineup', u5L2: 'estimate', u5L3: 'areagrid', u5L4: 'divwhole', u5L5: 'tenthtiles',
+    u5L0: 'round', u5L1: 'lineup', u5L2: 'estimate', u5L3: 'areagrid', u5L4: 'divwhole', u5L5: 'tenthtiles', u5L6: 'compare', u5L7: 'twostep',
     u6L1: 'ladder', u6L2: 'ruler', u6L3: 'steps', u6B1: 'rate',
     u7L1: 'percent', u7L2: 'convert', u7L3: 'compare', u7B1: 'pie', u7B2: 'piemake',
     u8L1: 'unlike', u8L2: 'mixed', u8L3: 'wholefrac', u8B1: 'fracops', u8B2: 'mixmul', u8B3: 'bigsmall', u8B4: 'signedfrac',

@@ -16,6 +16,8 @@
   /* Number widgets from js/interact-num.js (and the decimal stepper). No widget, no See it. */
   const ix = (name, o) => (w.IX && w.IX[name] ? w.IX[name](o) : '');
   const ixStep = (kind, o) => (w.IX && w.IX.stepper ? w.IX.stepper(kind, o) : '');
+  /* A try-it straight from the question library (js/gens5.js), so Try another keeps it fresh. */
+  const G5T = (id, lv) => () => (w.Adapt && w.G5 ? w.Adapt.toLab(w.G5.make(id, lv || 'std')) : null);
 
   const pack = {
     /* ---------- Unit 1 ---------- */
@@ -872,6 +874,16 @@
           () => num('Find 8 − 2.46', 5.54, 'Write 8.00 − 2.46 = 5.54.'),
           () => num('Find 6.3 − 2.85', 3.45, 'Write 6.30 − 2.85 = 3.45.')
         ]
+      },
+      'Thousandths line up too': {
+        viz: () => ix('decimalStack', { op: '−', a: '12.5', b: '3.875' }),
+        steps: ['Stack the points: 12.5 over 3.875.', 'Annex two zeros: 12.5 = 12.500, so both have thousandths.', 'Subtract from the right, regrouping as needed: 12.500 − 3.875 = 8.625.'],
+        trap: 'Stacking the last digits (125 over 3875) mixes tenths with thousandths. Always line up the points.',
+        aap: 'AAP: 20 − 0.375 − 4.06 = 15.565. Two steps, and 20 needs three zeros.',
+        tries: [
+          () => num('Find 12.5 − 3.875', 8.625, 'Write 12.500 − 3.875 = 8.625.'),
+          G5T('ce3_addsub3')
+        ]
       }
     },
     u5L2: {
@@ -960,6 +972,53 @@
           () => num('Find 4.8 ÷ 0.6', 8, 'How many 0.6s fit in 4.8? Eight of them. Or 48 ÷ 6 = 8.'),
           () => num('Find 3 ÷ 0.5', 6, 'How many halves fit in 3? Six.')
         ]
+      }
+    },
+    u5L6: {
+      'Round, then compute': {
+        viz: () => ix('lineLab', { mode: 'round', x: '4.82', place: 0, more: ['3.1', '6.47', '12.38'] }),
+        steps: ['Round each factor to a friendly whole number: 4.82 ≈ 5 and 3.1 ≈ 3.', 'Work the estimate in your head: 5 × 3 = 15.', 'Solve exactly (14.942), then check: it is close to 15. ✓'],
+        trap: 'An answer with the right digits but the point in the wrong place (149.42 or 1.4942) is 10 times off. The estimate catches it.',
+        aap: 'AAP: Say whether the estimate is too high or too low. 4.82 was rounded up and 3.1 was rounded down, so it is hard to tell; 14.942 is a little under 15.',
+        tries: [G5T('ce3_estcheck'), G5T('ce3_estimate')]
+      },
+      'Compatible numbers for division': {
+        steps: ['Look at the divisor: 3.', 'Find a nearby number that 3 divides evenly: 20.88 is close to 21.', '21 ÷ 3 = 7, so 20.88 ÷ 3 is about 7. Exact: 6.96.'],
+        trap: 'Rounding 20.88 to 20 makes 20 ÷ 3, which is not a friendly fact. Pick a multiple of the divisor.',
+        aap: 'AAP: Estimate 47.6 ÷ 0.8. Think 48 ÷ 0.8 = 480 ÷ 8 = 60.',
+        tries: [G5T('ce3_estcheck', 'adv')]
+      },
+      'Is it reasonable?': {
+        steps: ['Estimate: 6.8 ≈ 7 and 4.1 ≈ 4, so about 28.', '278.8 is about 10 times 28. Too big.', 'Same digits, point one place left: 27.88.'],
+        trap: 'Saying “yes” because the digits are right. The size has to match the estimate too.',
+        aap: 'AAP: A classmate says 0.6 × 0.4 = 2.4. Explain with an estimate why that cannot be true.',
+        tries: [G5T('ce3_estcheck')]
+      },
+      'Sums and differences too': {
+        steps: ['12.38 ≈ 12 and 7.9 ≈ 8.', '12 + 8 = 20.', '13.17 is far from 20, so stack the points again: 12.38 + 7.90 = 20.28.'],
+        trap: 'Lining up the right-hand digits instead of the points.',
+        aap: 'AAP: Estimate 15.2 − 9.875 − 2.4, then find it exactly (2.925).',
+        tries: [G5T('ce3_addsub3')]
+      }
+    },
+    u5L7: {
+      'Plan the steps': {
+        steps: ['Read the whole problem. What is the question?', 'Plan: total cost first (multiply), then change (subtract).', 'Label each answer: total $7.35, change $2.65.'],
+        trap: 'Stopping after step 1. $7.35 is the cost, not the change.',
+        aap: 'AAP: Write the whole plan as one expression: 10 − 3 × 2.45 = 2.65.',
+        tries: [G5T('ce3_steps'), G5T('ce3_money')]
+      },
+      'Share what is left': {
+        steps: ['Cost: 4 × 1.85 = 7.40.', 'Left: 20.00 − 7.40 = 12.60.', 'Each: 12.60 ÷ 2 = 6.30.'],
+        trap: 'Dividing $20 by 2 first, then subtracting all of the juice money from one half.',
+        aap: 'AAP: Write it as one expression with parentheses: (20 − 4 × 1.85) ÷ 2.',
+        tries: [G5T('ce3_steps')]
+      },
+      'Compare unit prices': {
+        steps: ['Find the price of one pen in each pack: divide.', 'Pack A: 5.20 ÷ 4 = 1.30. Pack B: 7.50 ÷ 6 = 1.25.', 'Subtract: 1.30 − 1.25 = 0.05. Pack B is the better buy.'],
+        trap: 'Comparing $5.20 and $7.50 directly. The packs hold different numbers of pens.',
+        aap: 'AAP: Pack C has 10 pens for $12.40. Is it the best buy? (12.40 ÷ 10 = 1.24 a pen, so yes.)',
+        tries: [G5T('ce3_steps', 'adv'), G5T('ce3_divctx')]
       }
     },
     /* ---------- Unit 12 Integers Lab (moved from Unit 5 Advanced u5B1; split across u12L1, u12L3, u12L4 below) ---------- */
