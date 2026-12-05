@@ -128,6 +128,10 @@
       }
       if (!st) { b.style.display = 'none'; return; }
       b.style.display = '';
+      /* Only rewrite when the step changed: rewriting on every tap made iPhone Safari swallow taps in Test Lab. */
+      var key = st.kind + '|' + st.label;
+      if (b.dataset.key === key) return;
+      b.dataset.key = key;
       b.innerHTML = '<div class="mm-txt"><div class="mm-k">Next up</div><div class="mm-l">' + esc(st.label) + '</div></div>' +
         '<a class="mm-map" href="../map.html">Math Map</a><button class="mm-go" type="button">Go</button>';
       b.querySelector('.mm-go').onclick = function () { go(st); };

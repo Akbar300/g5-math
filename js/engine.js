@@ -1839,10 +1839,17 @@ function paperDivide(dividend, divisor) {
       const answeredCount = () => boxes.filter(isAns).length;
       const mkBtn = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (cls || ''); b.textContent = label; bindTap(b, fn); return b; };
       const flaggedList = () => boxes.map((b, k) => (b.__exam && b.__exam.flagged ? k : -1)).filter((k) => k >= 0);
+      /* iPhone Safari drops the click (no keyboard, scratch pad won't open) when new elements appear right after a
+         touch, so paint() only rebuilds the dots and nav when something in them actually changed. */
+      let lastSig = '';
       function paint() {
         if (submitted) return;
         const n = answeredCount(), fl = flaggedList();
-        status.textContent = (wide ? (n + ' of ' + N + ' answered') : ('Question ' + (cur + 1) + ' of ' + N + ' · ' + n + ' answered')) + (fl.length ? ' · 🚩 ' + fl.length : '');
+        const statusText = (wide ? (n + ' of ' + N + ' answered') : ('Question ' + (cur + 1) + ' of ' + N + ' · ' + n + ' answered')) + (fl.length ? ' · 🚩 ' + fl.length : '');
+        const sig = [cur, warned, fl.join(','), boxes.map((b) => (isAns(b) ? 1 : 0)).join('')].join('|');
+        if (sig === lastSig) { if (status.textContent !== statusText) status.textContent = statusText; return; }
+        lastSig = sig;
+        status.textContent = statusText;
         if (!wide) {
           cells.forEach((c, k) => { c.style.display = k === cur ? '' : 'none'; });
           dots.innerHTML = '';
@@ -1917,7 +1924,8 @@ function paperDivide(dividend, divisor) {
         try { stage.scrollIntoView({ block: 'start' }); w.scrollTo(0, 0); } catch (e) {}
       }
       const refresh = () => setTimeout(() => { if (!submitted) { warned = false; paint(); } }, 0);
-      ['click', 'input', 'pointerup', 'keyup'].forEach((ev) => host.addEventListener(ev, (e) => { const path = e.composedPath ? e.composedPath() : []; if (path.some((x) => x.classList && (x.classList.contains('exam-nav') || x.classList.contains('q-dots')))) return; refresh(); }));
+      /* No pointerup/keyup here: a repaint between touchend and the click is what blocked typing on iPhone. */
+      ['click', 'input', 'change'].forEach((ev) => host.addEventListener(ev, (e) => { const path = e.composedPath ? e.composedPath() : []; if (path.some((x) => x.classList && (x.classList.contains('exam-nav') || x.classList.contains('q-dots')))) return; refresh(); }));
       paint();
       formatFractionsIn(host);
     }
