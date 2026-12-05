@@ -460,9 +460,9 @@ S('ce3_divtenths',{std:'5.CE.3',cat:'CE',unit:[5],name:'Divide by tenths',nocalc
   const k=ri(0,2);
   if(k===0)return mc(`${Ds} ÷ ${fx(d)} =`,ch(fx(q),q),[ch(fx(rnd(q/10)),q/10),ch(fx(rnd(q*10)),q*10),ch(fx(rnd(D*d)),D*d),ch(fx(rnd(q+1)),q+1)],{sort:'v',why});
   if(k===1)return num(`${Ds} ÷ ${fx(d)} =`,fx(q),{why});
-  const it=pick([['A board is','meters long','meter','pieces'],['A jug holds','liters of water','liter','cups'],['A rope is','meters long','meter','pieces']]);
+  const it=pick([[`A board is ${Ds} meters long. It is cut into pieces that are each ${fx(d)} meter long. How many pieces are there?`],[`A jug holds ${Ds} liters of water. Each cup holds ${fx(d)} liter. How many cups can be filled?`],[`A rope is ${Ds} meters long. ${nm()} cuts it into pieces that are each ${fx(d)} meter long. How many pieces are there?`]]);
   if(q!==Math.floor(q))return num(`${Ds} ÷ ${fx(d)} =`,fx(q),{why});
-  return num(`${it[0]} ${Ds} ${it[1]}. Each of the ${it[3]} is ${fx(d)} ${it[2]}. How many ${it[3]} are there?`,fx(q),{why:`How many ${fx(d)}s fit in ${Ds}? ${why}`});
+  return num(it[0],fx(q),{why:`How many ${fx(d)}s fit in ${Ds}? ${why}`});
 });
 S('ce3_estcheck',{std:'5.CE.3',cat:'CE',unit:[5],name:'Estimate to check'},H=>{
   const k=ri(0,H?3:2);
